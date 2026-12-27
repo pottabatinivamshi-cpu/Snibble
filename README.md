@@ -3,19 +3,20 @@
 ![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
-  <a href="SETUP.md"><img src="docs/assets/platform.svg" alt="Windows 10 and 11"></a>
-  <a href="Start-Snibble.cmd"><img src="docs/assets/runtime.svg" alt=".NET Framework 4.8"></a>
-  <a href="#beta-notes"><img src="docs/assets/status.svg" alt="Beta"></a>
-  <a href="#architecture"><img src="docs/assets/privacy.svg" alt="Local capture"></a>
+  <a href="https://github.com/pottabatinivamshi-cpu/Snibble/archive/refs/heads/main.zip"><img alt="Download Windows ZIP" src="https://img.shields.io/badge/Download-Windows%20ZIP-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <br>
+  <a href="#walkthrough"><img alt="See Walkthrough" src="https://img.shields.io/badge/See-Walkthrough-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="#architecture"><img alt="Explore Architecture" src="https://img.shields.io/badge/Explore-Architecture-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="SETUP.md#troubleshooting"><img alt="Help Troubleshooting" src="https://img.shields.io/badge/Help-Troubleshooting-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
 </p>
 
 **Capture a scrolling page, review the strips and save a PDF on Windows.** Snibble works with visible pixels, so you can use it across apps without installing a browser extension or downloading an AI model.
 
-[Windows setup](SETUP.md) · [Try the walkthrough](#walkthrough) · [Architecture](#architecture) · [Troubleshooting](SETUP.md#troubleshooting)
-
 ## Quick start
 
-1. Choose **Code → Download ZIP** and extract the entire folder.
+1. Click **Download Windows ZIP** above and extract the entire folder.
 2. Run **Start-Snibble.cmd** on Windows 10 or 11. The first launch builds Snibble.exe using the .NET Framework compiler.
 3. Put a page behind Snibble, open **Scrollzilla** and drag around the scrolling content. Hold **Esc** to stop.
 4. Review the stack, remove any repeated section and click **Save PDF**.
