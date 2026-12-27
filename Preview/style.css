@@ -434,9 +434,9 @@ body,#window{background:var(--sheet)}
 
 /* Screenshot snack break */
 #install:has(.snackRun:not([hidden])){padding-bottom:0}
-.snackRun{height:215svh;margin-top:6vh}
+.snackRun{height:215svh;margin-top:6svh}
 .snackStage{position:sticky;top:0;height:100svh;display:grid;place-items:center;--head:min(54vw,40svh,390px)}
-.snackTarget{width:var(--head);aspect-ratio:1}
+.snackTarget{position:relative;width:var(--head);aspect-ratio:1}
 .snackNote,.snackHint{position:absolute;text-align:center}
 .snackNote{bottom:calc(51% + var(--head)/2);width:100%;display:grid;place-items:center;line-height:1.35}
 .snackNote span{grid-area:1/1;transition:opacity .32s,transform .45s var(--curve)}
@@ -444,8 +444,13 @@ body,#window{background:var(--sheet)}
 .snackHint{bottom:8%;font:400 18px Hand,sans-serif;transition:opacity .3s}
 .snackStage:not(.full) span:last-of-type,.snackStage.full span:first-child{opacity:0;transform:translateY(14px) rotate(4deg)}
 .full .snackHint{opacity:0}
-.snackCards{position:absolute;inset:0;pointer-events:none;z-index:4}
-.snackCards img{object-fit:cover;opacity:0;position:absolute;left:50%;top:50%;width:clamp(95px,23vw,250px);aspect-ratio:1.52;background:#fff center/cover;border:4px solid white;border-radius:6px;box-shadow:0 6px 16px #291d1026,0 0 0 1px #2d211727;will-change:transform}
+/* The jaw's SVG centre is (530, 940) in the 1254-square rig. */
+.snackTarget{--mx:calc(100% * 530 / 1254);--my:calc(100% * 940 / 1254)}
+.snackTarget #guideBuddy{transform-origin:var(--mx) var(--my)}
+#guideBuddy.flying .character{transition:none}
+#guideBuddy.flying .character svg{animation:none}
+.snackCards{position:absolute;left:var(--mx);top:var(--my);pointer-events:none;z-index:4}
+.snackCards img{object-fit:cover;opacity:0;position:absolute;left:0;top:0;width:min(28vw,26svh,250px);aspect-ratio:1.52;background:#fff center/cover;border:4px solid white;border-radius:6px;box-shadow:0 6px 16px #291d1026,0 0 0 1px #2d211727;will-change:transform}
 #guideBuddy.flying .character{transform:none}
 #guideBuddy.chewing .mouth,#guideBuddy.chewing .happy{opacity:0}
 #guideBuddy.satisfied .happy{opacity:1;transform:scale(1.2)}

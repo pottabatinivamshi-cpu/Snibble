@@ -114,7 +114,7 @@ function snackBreak(){
   </g>
   <ellipse cx="530" cy="940" rx="128" ry="103" stroke="#100807" stroke-width="12"/>
  </g>`)
- const jaw=$('.jaw',head)
+ const jaw=$('.jaw',head), tray=$('.snackCards',target), note=$('.snackNote',stage)
  const shots=['weekend.webp','coffee.webp','hills.webp','weekend.webp','coffee.webp','snibble-windows.jpg']
  const cards=[]
  function loadShots(){
@@ -124,7 +124,7 @@ function snackBreak(){
    img.alt=''
    img.style.objectPosition=i===3||i===4?'center bottom':'center top'
    img.src=src
-   cards.push($('.snackCards').appendChild(img))
+   cards.push(tray.appendChild(img))
   })
  }
  const clamp=x=>Math.max(0,Math.min(1,x))
@@ -150,15 +150,19 @@ function snackBreak(){
   const x=reach*slide+tuck*(bounds.width-startX-18)
   const y=(end.top+end.height/2-startY)*travel
   const size=(origin.width+(end.width-origin.width)*slide)*(1-tuck)+tuck*36
-  const feeding=progress>-.15 && progress<.68
+  // Let native sticky positioning carry the rig during a swipe.
+  const pinned=bounds.top<=0
+  const parent=pinned?target:dock
+  if(head.parentNode!==parent)parent.appendChild(head)
+  const feeding=pinned && progress<.68
   if(feeding)finish=null
   if(progress>=.68&&finish===null)finish=Math.ceil(clock)
-  if(progress>=.88)clock=finish
+
   const playing=feeding||(finish!==null&&clock<finish&&progress>=.68)
   const speed=finish===null?1:1.7
   if(playing)clock=Math.min(finish??Infinity,clock+dt*speed/1050)
   const full=progress>=.68&&clock>=finish
-  stage.querySelector(".snackNote").style.opacity=smooth((slide-.85)/.15)
+  note.style.opacity=smooth((slide-.85)/.15)
   const flying=travel>0&&!full
   head.classList.toggle('flying',flying)
   head.classList.toggle('satisfied',full)
@@ -167,28 +171,32 @@ function snackBreak(){
   const active=playing&&!full
   head.classList.toggle('chewing',active)
   const phase=clock%1
-  const open=active?smooth((phase-.40)/.40)*(1-smooth((phase-.94)/.06)):0
+  const open=active?smooth((phase-.32)/.39)*(1-smooth((phase-.91)/.09)):0
   const dip=active?Math.sin(phase*Math.PI*2)*size*.021:0
   const lean=active?(Math.floor(clock)%2?1:-1)*open*5:0
-  head.style.transform=travel?`translate3d(${x}px,${y+dip}px,0) scale(${size/origin.width}) rotate(${lean}deg)`:''
+  if(pinned){
+   head.style.transform=`translateY(${dip}px) rotate(${lean}deg)`
+   tray.style.transform=`translateY(${dip}px)`
+  }else{
+   head.style.transform=travel?`translate3d(${x}px,${y}px,0) scale(${size/origin.width})`:''
+  }
   jaw.style.display=active?'':'none'
   jaw.style.transform=`scale(${.42+open*.58},${.055+open*.945})`
   if(active){
    face.style.setProperty('--bounce',(-open*20)+'px')
-   const angle=lean*Math.PI/180
-   const mouthX=x-reach+size*(-.077*Math.cos(angle)-.25*Math.sin(angle))
-   const mouthY=startY+y+dip-end.top-end.height/2+size*(.25*Math.cos(angle)-.077*Math.sin(angle))
    for(let i=0;i<cards.length;i++){
     const n=Math.floor(clock)+i+1, card=cards[n%cards.length]
     if(i>=4||!card.naturalWidth){card.style.opacity=0;continue}
     const remaining=n-clock, t=1-remaining/4, side=n%2?-1:1
     const path=t*Math.PI
     const distance=(1-t)*.55+.22*Math.sin(path)
-    const dx=side*bounds.width*distance*(1-.75*smooth(1-remaining))
-    const dy=(n%4<2?1:-1)*Math.sin(path)*h*.225-size*.13*Math.sin(path)
-    const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.52)
+    // Settle at the centre before shrinking behind the teeth.
+    const approach=smooth((remaining-.17)/.55)
+    const dx=side*bounds.width*distance*approach
+    const dy=((n%4<2?1:-1)*Math.min(h*.22,bounds.width*.34)-size*.12)*Math.sin(path)*approach
+    const zoom=(.38+.68*Math.sin(path))*(.27+.73*approach)*smooth((remaining-.07)/.11)
     card.style.opacity=smooth(t*6)*smooth(slide*3-2)*(finish!==null&&n>finish?clamp((finish-clock)*3):1)
-    card.style.transform=`translate(-50%,-50%) translate3d(${mouthX+dx}px,${mouthY+dy}px,0) perspective(650px) rotateY(${side*(68-106*t)}deg) rotateZ(${side*(13-32*t)}deg) scale(${zoom})`
+    card.style.transform=`translate(-50%,-50%) translate3d(${dx}px,${dy}px,0) perspective(650px) rotateY(${side*(68-106*t)*approach}deg) rotateZ(${side*(13-32*t)*approach}deg) scale(${zoom})`
    }
    wake()
   }else{
@@ -199,6 +207,7 @@ function snackBreak(){
  function sync(){
   run.hidden=paused||still
   if(run.hidden){
+   if(head.parentNode!==dock)dock.appendChild(head)
    head.style.transform=head.style.pointerEvents=''
    head.classList.remove('flying','chewing','satisfied')
    jaw.style.display='none'
