@@ -16,7 +16,7 @@ async function check(browser,width,height){
  await page.evaluate(()=>Promise.all([...document.querySelectorAll('.snackCards img')].map(img=>img.decode())))
  const stats=await page.evaluate(async()=>{
   const head=document.querySelector('#guideBuddy')
-  const jaw=head.querySelector('.jaw ellipse')
+  const jaw=head.querySelector('.jaw > ellipse')
   const cards=[...document.querySelectorAll('.snackCards img')]
   const gaps=[],bites=new Set()
   let last=0,worst=0,drift=0
