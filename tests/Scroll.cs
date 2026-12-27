@@ -51,6 +51,7 @@ partial class Snibble {
     var c=last.GetPixel(last.Width/2,last.Height-2);
     Console.WriteLine("FOOTER "+c+" total rows="+rows);
     if(c.R!=213||c.G!=21||c.B!=173)throw new Exception("Footer missing");
+    if(Math.Abs(rows-8126)>1)throw new Exception("Unexpected stitched height");
    }
    Pdf.Write(Path.Combine(app.folder,"test.pdf"),app.files);
    if(!run.Result.StartsWith("No further movement")||app.files.Count<=15)throw new Exception("End test failed");

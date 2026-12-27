@@ -256,7 +256,7 @@ partial class Snibble : Form {
  }
  int stripIndex;
  async Task<string> ScrollPage(Rectangle r,IntPtr win,string path){
-  int normal=Math.Max(1,Math.Min(3,r.Height/330)),step=normal;
+  int normal=Math.Max(1,Math.Min(3,r.Height/300)),step=normal;
   int idle=0,uncertain=0,weak=0;
   byte[] prev;
   using(var frame=Grab(r)){prev=Pixels(frame);SaveStrip(frame,0,path);}
@@ -346,7 +346,7 @@ class Picker:Form{
   suggested=auto;
   if(!suggested.IsEmpty)suggested.Offset(-SystemInformation.VirtualScreen.Left,-SystemInformation.VirtualScreen.Top);
   StartPosition=FormStartPosition.Manual;FormBorderStyle=FormBorderStyle.None;Bounds=SystemInformation.VirtualScreen;
-  TopMost=true;ShowInTaskbar=false;Cursor=Cursors.Cross;BackColor=Color.Black;Opacity=scroll?.64:.36;DoubleBuffered=true;
+  TopMost=true;ShowInTaskbar=false;Cursor=Cursors.Cross;BackColor=Color.Black;Opacity=scroll ? .64 : .36;DoubleBuffered=true;
   KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape)DialogResult=DialogResult.Cancel;else if(e.KeyCode==Keys.Enter&&!suggested.IsEmpty)AcceptPage();};
   MouseDown+=(s,e)=>{if(e.Button==MouseButtons.Left){Area=Rectangle.Empty;anchor=e.Location;dragging=true;Capture=true;}else DialogResult=DialogResult.Cancel;};
   MouseMove+=(s,e)=>{if(dragging){Area=Rectangle.FromLTRB(Math.Min(anchor.X,e.X),Math.Min(anchor.Y,e.Y),Math.Max(anchor.X,e.X),Math.Max(anchor.Y,e.Y));Invalidate();}};
