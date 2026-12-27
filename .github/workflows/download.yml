@@ -1,0 +1,49 @@
+name: Verify downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/download.yml, Preview/Snibble-Setup.exe]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check installer delivery, integrity and resuming
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, time, re, urllib.request
+          expected = pathlib.Path('Preview/Snibble-Setup.exe').read_bytes()
+          sha = hashlib.sha256(expected).hexdigest()
+          assert sha == pathlib.Path('Preview/Snibble-Setup.exe.sha256').read_text().split()[0]
+          site = 'https://snibble.vercel.app/'
+          def check(url):
+              print('CHECK',url,flush=True)
+              start = time.monotonic()
+              with urllib.request.urlopen(url,timeout=30) as r:
+                  body = r.read()
+                  print('FULL', r.status,len(body),round(time.monotonic()-start,2),r.headers.get('Content-Type'),r.headers.get('Accept-Ranges'),hashlib.sha256(body).hexdigest())
+                  assert body == expected
+                  tag = r.headers.get('ETag')
+              offset = 131072
+              headers = {'Range':'bytes=%s-' % offset}
+              if tag and not tag.startswith('W/'):
+                  headers['If-Range'] = tag
+              req = urllib.request.Request(url,headers=headers)
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  tail = r.read()
+                  print('RESUME',r.status,len(tail),r.headers.get('Content-Range'))
+                  assert (r.status==206 and body[:offset]+tail==expected) or (r.status==200 and tail==expected)
+          html = pathlib.Path('Preview/index.html').read_text()
+          urls = [site+'Snibble-Setup.exe']+list(dict.fromkeys(re.findall(r'href="(https://github.com/[^"]+/raw/[^"]+\.exe)"',html)))
+          errors=[]
+          for url in urls:
+              try: check(url)
+              except Exception as exc: errors.append((url,repr(exc)))
+          if errors: raise RuntimeError(errors)
+          PY
