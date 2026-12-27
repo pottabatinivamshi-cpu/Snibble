@@ -1,0 +1,36 @@
+# Snibble
+
+**Category** · Utilities & tools  
+**Language** · English (United States)  
+**Suggested price** · Free  
+**Short description** · Capture a scrolling page, arrange screenshots and save one PDF on your Windows PC.
+
+## Description
+
+Keep a long recipe, a set of study notes or an entire conversation in one place. Drag around the part of your screen you want to keep. Snibble saves a PNG or scrolls through the selected area and trims repeated content.
+
+Preview the images, move them into order and save an image-based PDF. You can also bring in PNG and JPEG files you already have. Snibble works locally without an account, browser extension or AI model.
+
+Keep the window visible during capture. Fixed headers, animated pages and apps that block screenshots may interrupt a capture. If Snibble cannot match two frames, it stops so you can review the last image.
+
+## Features
+
+- Select an area of the screen and save a PNG
+- Capture scrolling content with adjustable timing and frame limits
+- Add images, review the stack and change the order
+- Save the stack as a PDF and reopen the capture folder from the tray
+
+**Search terms** · scrolling screenshot, screen capture, screenshots to PDF, image to PDF, PNG, JPEG  
+**Website** · https://snibble.vercel.app/  
+**Privacy** · https://snibble.vercel.app/privacy.html  
+**Support** · https://github.com/pottabatinivamshi-cpu/Snibble/issues  
+**System** · x64 Windows 10 build 18362 or later, including Windows 11, with .NET Framework 4.8
+
+## Certification notes
+
+Snibble is a WinForms desktop utility. It needs runFullTrust to capture the user's selected screen region through GDI, send mouse wheel input during user-initiated scroll capture, display a notification area icon and read and write user-selected files. It does not need elevation, a login or a background service.
+
+1. Start Snibble from Start. Select Snip Snap and drag over a visible window. Check the PNG in Pictures\Snibble.
+2. Put a long static page behind Snibble. Choose Scrollzilla and confirm the prompt. Select at least 150 × 300 pixels inside the scrolling area. Hold Esc or move the pointer outside to stop.
+3. Use Stack Attack to select PNG or JPEG files. Use Up or Down, then Save PDF. Open the output and check page order.
+4. Minimize and double-click the tray icon to restore. Select Exit Snibble from its tray menu to quit.

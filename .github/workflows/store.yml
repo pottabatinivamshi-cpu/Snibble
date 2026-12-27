@@ -1,0 +1,33 @@
+name: Store MSIX
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Snibble.cs, 'assets/**', 'store/**', .github/workflows/store.yml]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package, validate and capture the Windows UI
+        shell: pwsh
+        env:
+          APP_IDENTITY: "${{ vars.STORE_IDENTITY_NAME }}"
+          APP_PUBLISHER: "${{ vars.STORE_PUBLISHER }}"
+          APP_PUBLISHER_NAME: "${{ vars.STORE_PUBLISHER_DISPLAY_NAME }}"
+        run: |
+          ./store/build.ps1 -Test -Screenshots -IdentityName "$env:APP_IDENTITY" -Publisher "$env:APP_PUBLISHER" -PublisherDisplayName "$env:APP_PUBLISHER_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snibble-MSIX
+          path: |
+            out/MSIX-*/**/*.msix
+            out/MSIX-*/**/*.sha256
+            out/MSIX-*/Screenshots/*.png
+            store/Listing.md
+          if-no-files-found: error
