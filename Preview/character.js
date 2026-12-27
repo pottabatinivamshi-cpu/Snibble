@@ -130,8 +130,8 @@ function snackBreak(){
   const bounds=run.getBoundingClientRect(), h=stage.offsetHeight
   const progress=-bounds.top/(bounds.height-h)
   const mobile=innerWidth<=840
-  const travel=smooth((h*.35-origin.top)/(end.top-origin.top-h*.15))
-  const slide=smooth((h-bounds.top)/(.94*h))
+  const travel=smooth((Math.min(h*.32,220)-origin.top)/Math.max(100,end.top-origin.top-h*.16))
+  const slide=smooth((Math.min(h,780)-bounds.top)/(.94*Math.min(h,780)))
   const startX=origin.left+origin.width/2, startY=origin.top+origin.height/2
   const reach=end.left+end.width/2-startX
   // Tuck into the margin while crossing the installation steps on phones.
@@ -139,7 +139,7 @@ function snackBreak(){
   const x=reach*slide+tuck*(bounds.width-startX-18)
   const y=(end.top+end.height/2-startY)*travel
   const size=(origin.width+(end.width-origin.width)*slide)*(1-tuck)+tuck*36
-  const feeding=progress>-.20 && progress<.68
+  const feeding=progress>-.15 && progress<.68
   if(feeding)finish=null
   if(progress>=.68&&finish===null)finish=Math.ceil(clock)
   if(progress>=.88)clock=finish
@@ -147,6 +147,7 @@ function snackBreak(){
   const speed=finish===null?1:1.7
   if(playing)clock=Math.min(finish??Infinity,clock+dt*speed/1050)
   const full=progress>=.68&&clock>=finish
+  stage.querySelector(".snackNote").style.opacity=smooth((slide-.85)/.15)
   const flying=travel>0&&!full
   head.classList.toggle('flying',flying)
   head.classList.toggle('satisfied',full)
@@ -160,7 +161,7 @@ function snackBreak(){
   const lean=active?(Math.floor(clock)%2?1:-1)*open*5:0
   head.style.transform=travel?`translate3d(${x}px,${y+dip}px,0) scale(${size/origin.width}) rotate(${lean}deg)`:''
   jaw.style.display=active?'':'none'
-  jaw.style.transform=`scale(${.42+open*.58},${.06+open*.94})`
+  jaw.style.transform=`scale(${.42+open*.58},${.055+open*.945})`
   if(active){
    face.style.setProperty('--bounce',(-open*20)+'px')
    const angle=lean*Math.PI/180
@@ -173,7 +174,7 @@ function snackBreak(){
     const distance=(1-t)*.55+.22*Math.sin(path)
     const dx=side*bounds.width*distance*(1-.75*smooth(1-remaining))
     const dy=(n%4<2?1:-1)*Math.sin(path)*h*.225-size*.13*Math.sin(path)
-    const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.83)
+    const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.52)
     if(card.dataset.index!==String(n)){
      card.dataset.index=n
      card.style.backgroundImage='url('+shots[n%shots.length]+')'
