@@ -11,7 +11,30 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Diagnostics;
 
+[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyProduct("Snibble")]
+[assembly:System.Reflection.AssemblyTitle("Snibble for Windows")]
 class Snibble : Form {
+ NotifyIcon tray;
+ bool capturing;
+ void RestoreTool(){
+  if(capturing||!Enabled)return;
+  Show();WindowState=FormWindowState.Normal;Activate();
+ }
+ void InstallTray(){
+  var menu=new ContextMenuStrip();
+  menu.Items.Add("Open Snibble",null,(s,e)=>RestoreTool());
+  menu.Items.Add("Snip Snap",null,(s,e)=>CaptureArea(false));
+  menu.Items.Add("Scrollzilla",null,(s,e)=>CaptureArea(true));
+  menu.Items.Add("Open saved captures",null,(s,e)=>OpenFolder());
+  menu.Items.Add(new ToolStripSeparator());
+  menu.Items.Add("Exit Snibble",null,(s,e)=>{if(!capturing&&Enabled)Close();});
+  tray=new NotifyIcon{Icon=Icon,Text="Snibble",ContextMenuStrip=menu,Visible=true};
+  tray.DoubleClick+=(s,e)=>RestoreTool();
+  Resize+=(s,e)=>{if(WindowState==FormWindowState.Minimized)Hide();};
+  FormClosed+=(s,e)=>{tray.Visible=false;tray.Dispose();menu.Dispose();};
+ }
+
  [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
  [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr context);
  [DllImport("user32.dll")] static extern short GetAsyncKeyState(int k);
@@ -21,8 +44,31 @@ class Snibble : Form {
   try{if(!SetProcessDpiAwarenessContext(new IntPtr(-4)))SetProcessDPIAware();} catch(EntryPointNotFoundException){SetProcessDPIAware();}
   Application.EnableVisualStyles();
   Application.SetCompatibleTextRenderingDefault(false);
-  Application.ThreadException+=(s,e)=>MessageBox.Show(e.Exception.Message,"Snibble");
-  Application.Run(new Snibble());
+  Application.ThreadException+=(s,e)=>{if(Environment.GetCommandLineArgs().Contains("--self-test"))Environment.Exit(4);else MessageBox.Show(e.Exception.Message,"Snibble");};
+  string[] args=Environment.GetCommandLineArgs();
+  bool fresh;
+  using(var wake=new System.Threading.EventWaitHandle(false,System.Threading.EventResetMode.AutoReset,@"Local\Snibble.Activate.1",out fresh)){
+   if(!fresh){if(!args.Contains("--tray"))wake.Set();return;}
+   using(var app=new Snibble())
+   using(var timer=new System.Windows.Forms.Timer{Interval=400}){
+    timer.Tick+=(s,e)=>{if(wake.WaitOne(0))app.RestoreTool();};
+    timer.Start();
+    if(args.Contains("--tray"))app.WindowState=FormWindowState.Minimized;
+    app.Shown+=(s,e)=>{
+     if(args.Contains("--tray"))app.Hide();
+     if(args.Contains("--self-test")){
+      if(!app.tray.Visible)Environment.Exit(2);
+      string test=Path.Combine(Path.GetTempPath(),"snibble-"+Guid.NewGuid()+".pdf");
+      try{Pdf.Write(test,new List<string>{asset("mascot.png"),asset("snap.png")});
+       if(new FileInfo(test).Length<500)Environment.Exit(3);
+      }finally{File.Delete(test);}
+      app.BeginInvoke(new Action(app.Close));
+     }
+    };
+
+    Application.Run(app);
+   }
+  }
  }
  static string asset(string name){return Path.Combine(Application.StartupPath,"assets",name);}
  string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),"Snibble");
@@ -76,7 +122,8 @@ class Snibble : Form {
   action("Remove",162,515,95,()=>{int i=stack.SelectedIndex;if(i>=0){files.RemoveAt(i);RefreshList(i);}});
   action("Clear stack",263,515,115,()=>{files.Clear();RefreshList(-1);});
   action("Save PDF",486,515,173,Export);
-  status=caption("Open the website behind Snibble before capturing",20,566,641,50,10);
+  status=caption("Minimize to tray   /   Double-click the tray mascot to reopen",20,566,641,50,10);
+  InstallTray();
  }
  void ShowShot(){
   var old=preview.Image;preview.Image=null;if(old!=null)old.Dispose();
@@ -126,8 +173,9 @@ class Snibble : Form {
   return GetForegroundWindow()!=win||!r.Contains(Cursor.Position)||GetAsyncKeyState(27)<0||GetAsyncKeyState(17)<0||GetAsyncKeyState(16)<0||GetAsyncKeyState(18)<0;
  }
  async void CaptureArea(bool scroll){
+  if(capturing||!Enabled)return;
   if(scroll&&MessageBox.Show(this,"Drag inside the webpage, excluding fixed headers and scrollbars. Snibble will move the pointer to the middle and scroll down. Keep the page in front. Move the pointer outside the selection or hold Esc to stop. Captures save in Pictures\\Snibble.","Scrollzilla",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
-  Hide();int first=files.Count;string result="Cancelled";
+  capturing=true;Hide();int first=files.Count;string result="Cancelled";
   try{
    await Task.Delay(450);
    Rectangle r;
@@ -156,7 +204,7 @@ class Snibble : Form {
     for(int t=0;t<delay;t+=50){await Task.Delay(50);if(StopRequested(r,win)){result="Stopped";return;}}
    }
   }catch(Exception e){result=e.Message;}
-  finally{Show();Activate();RefreshList(files.Count-1);status.Text=result+"  /  "+(files.Count-first)+" new images";}
+  finally{capturing=false;RestoreTool();RefreshList(files.Count-1);status.Text=result+"  /  "+(files.Count-first)+" new images";}
  }
  static byte[] Pixels(Bitmap b){
   var bits=b.LockBits(new Rectangle(0,0,b.Width,b.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppRgb);
