@@ -1,0 +1,30 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Snibble.cs
+      - assets/**
+      - installer/**
+      - Preview/Gobble-LICENSE.txt
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build installer and test installation
+        shell: pwsh
+        run: ./installer/build.ps1 -TestInstall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snibble-Windows
+          path: |
+            out/Snibble-Setup.exe
+            out/Snibble-Setup.exe.sha256
+          if-no-files-found: error
