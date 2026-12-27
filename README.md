@@ -3,7 +3,7 @@
 ![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
-  <a href="https://github.com/pottabatinivamshi-cpu/Snibble/archive/refs/heads/main.zip"><img alt="Download Windows ZIP" src="https://img.shields.io/badge/Download-Windows%20ZIP-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Download-Windows%20EXE-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <br>
@@ -16,8 +16,8 @@
 
 ## Quick start
 
-1. Click **Download Windows ZIP** above and extract the entire folder.
-2. Run **Start-Snibble.cmd** on Windows 10 or 11. The first launch builds Snibble.exe using the .NET Framework compiler.
+1. Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) for Windows 10 or 11 with .NET Framework 4.8. This beta is unsigned. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
+2. Run the installer. Choose a desktop shortcut and optionally start Snibble in the tray at sign-in.
 3. Put a page behind Snibble, open **Scrollzilla** and drag around the scrolling content. Hold **Esc** to stop.
 4. Review the stack, remove any repeated section and click **Save PDF**.
 
@@ -81,6 +81,6 @@ The [Windows source](Snibble.cs) compares sampled RGB values between frames. If 
 
 ## Beta notes
 
-The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. Windows compilation and live capture still need validation.
+The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. The [Windows build](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/windows.yml) checks installation, tray initialization, PDF export and removal. Live scrolling still needs testing on a physical desktop.
 
 [Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)

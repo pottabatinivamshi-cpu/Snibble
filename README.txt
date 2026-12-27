@@ -1,6 +1,8 @@
-SNIBBLE   /   WINDOWS BETA
+SNIBBLE   /   WINDOWS BETA   /   SOURCE GUIDE
 ===========================
-Extract the whole ZIP to a writable folder, e.g. D:\Snibble.
+For the installer visit https://snibble.vercel.app/
+
+To build from source, extract the whole ZIP to a writable folder, e.g. D:\Snibble.
 Double-click Start-Snibble.cmd. On first run it builds Snibble.exe in this
 folder using the Microsoft .NET Framework C# compiler on your computer.
 Keep the assets folder beside the EXE. Launch Snibble.exe directly thereafter.

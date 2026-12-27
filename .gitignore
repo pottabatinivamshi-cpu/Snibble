@@ -12,3 +12,4 @@ obj/
 Thumbs.db
 .DS_Store
 out/
+!/Preview/Snibble-Setup.exe

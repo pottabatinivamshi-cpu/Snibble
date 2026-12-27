@@ -4,6 +4,19 @@
 
 ## Install
 
+Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe). The installer targets Windows 10 and 11 with .NET Framework 4.8. The beta has no code-signing certificate. Check the [SHA-256 file](https://snibble.vercel.app/Snibble-Setup.exe.sha256) against the installer before running it.
+
+```powershell
+Get-FileHash "$HOME/Downloads/Snibble-Setup.exe" -Algorithm SHA256
+```
+
+- Setup installs to your Windows user profile and creates a Start menu shortcut.
+- The desktop shortcut is selected by default. Launch at sign-in is optional and starts in the tray.
+- Minimize to hide the window. Double-click the tray mascot to restore it or right-click for capture tools and Exit. Closing the main window exits.
+- Remove Snibble through Windows Settings → Apps. Screenshots and exported PDFs remain in your folders.
+
+## Build from source
+
 Use Windows 10 or 11 with Microsoft .NET Framework 4.8 and its C# compiler. Extract the complete repository into a writable folder. Keep the launcher, Snibble.cs and assets together.
 
 If you have Git and access to the private repository, run these commands in PowerShell.
@@ -46,3 +59,7 @@ The Preview folder contains a browser demonstration. Return to the repository ro
 ## Website
 
 Open Preview/index.html locally for the interactive mockup. The [live website](https://snibble.vercel.app/) deploys from the `Preview` directory on Vercel using the Other preset, with no build step. The Windows source stays outside the website root.
+
+## Build the installer
+
+The [Windows workflow](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/windows.yml) runs on desktop changes or manual dispatch. It compiles with .NET Framework and Inno Setup 6, tests the installer on a disposable runner and uploads the EXE and SHA-256 file. Publication is a separate step. Verify both files before replacing the pair under Preview.
