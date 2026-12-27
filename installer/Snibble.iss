@@ -1,8 +1,8 @@
 [Setup]
 AppId=Snibble.Windows.2B4AA09D
 AppName=Snibble
-AppVersion=1.1.0
-AppVerName=Snibble 1.1 Beta
+AppVersion=1.2.0
+AppVerName=Snibble 1.2 Beta
 AppPublisher=Vamshi Pottabatini
 AppPublisherURL=https://snibble.vercel.app/
 DefaultDirName={localappdata}\Programs\Snibble
@@ -21,7 +21,7 @@ SolidCompression=yes
 MinVersion=10.0
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.2.0.0
 VersionInfoDescription=Snibble for Windows Setup
 
 [Messages]

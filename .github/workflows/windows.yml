@@ -6,6 +6,8 @@ on:
     paths:
       - Snibble.cs
       - assets/**
+      - tests/Scroll.cs
+      - tests/long.html
       - installer/**
       - Preview/Gobble-LICENSE.txt
 permissions:

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $out = (New-Item -ItemType Directory -Path out -Force).FullName
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /optimize+ /target:winexe /win32icon:assets\Snibble.ico /out:out\Snibble.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Core.dll Snibble.cs
+& $compiler /nologo /optimize+ /target:winexe /win32icon:assets\Snibble.ico /out:out\Snibble.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs
 if ($LASTEXITCODE) { throw 'Desktop compilation failed' }
 $iscc = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6\ISCC.exe'
 if (!(Test-Path $iscc)) { $iscc = (Get-Command ISCC.exe).Source }
@@ -47,3 +47,9 @@ foreach ($file in @($desktop,$menu,$startup,"$dir\Snibble.exe")) {
  if (Test-Path $file) { throw "Uninstall left $file" }
 }
 Write-Output 'Installation, tray initialization, PDF export, shortcuts and uninstall passed.'
+
+& $compiler /nologo /optimize+ /target:exe /main:ScrollTest /win32icon:assets\Snibble.ico /out:out\ScrollTest.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs tests\Scroll.cs
+if ($LASTEXITCODE) {throw 'Regression compilation failed'}
+Copy-Item assets out -Recurse -Force
+& .\out\ScrollTest.exe
+if ($LASTEXITCODE) {throw 'Scroll regression failed'}

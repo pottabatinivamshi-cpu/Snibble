@@ -2,7 +2,7 @@
 param(
  [string]$IdentityName, [string]$Publisher, [string]$PublisherDisplayName,
  [string]$DisplayName='Snibble',
- [ValidatePattern('^[1-9]\d*\.\d+\.\d+\.0$')][string]$Version='1.1.0.0',
+ [ValidatePattern('^[1-9]\d*\.\d+\.\d+\.0$')][string]$Version='1.2.0.0',
  [switch]$Test, [switch]$Screenshots
 )
 $ErrorActionPreference='Stop'
@@ -19,7 +19,7 @@ $kit=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\1
 $packer=(Get-ChildItem "$kit\10.*\x64\makeappx.exe" | Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1).FullName
 if (!$packer) { throw 'Install the Windows 10 or 11 SDK with MakeAppx.' }
 $compiler="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /optimize+ /platform:x64 /target:winexe /win32icon:assets\Snibble.ico "/out:$stage\Snibble.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Core.dll Snibble.cs
+& $compiler /nologo /optimize+ /platform:x64 /target:winexe /win32icon:assets\Snibble.ico "/out:$stage\Snibble.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs
 if ($LASTEXITCODE){throw 'Build failed'}
 Copy-Item assets $stage -Recurse
 New-Item -Type Directory "$stage\Brand","$stage\Notices" | Out-Null
@@ -70,7 +70,7 @@ if ($Test) {
 }
 if ($Screenshots) {
  $images=(New-Item -Type Directory "$root\Screenshots" -Force).FullName
- & $compiler /nologo /target:exe /platform:x64 "/out:$work\unpacked\Listing.exe" /main:Listing /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Core.dll Snibble.cs store\Listing.cs
+ & $compiler /nologo /target:exe /platform:x64 "/out:$work\unpacked\Listing.exe" /main:Listing /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs store\Listing.cs
  if($LASTEXITCODE){throw 'Listing capture compilation failed'}
  & "$work\unpacked\Listing.exe" $images
  if($LASTEXITCODE){throw 'Listing capture failed'}

@@ -9,7 +9,7 @@ if not exist "%CSC%" (
  pause
  exit /b 1
 )
-"%CSC%" /nologo /target:winexe /optimize+ /win32icon:assets\Snibble.ico /out:Snibble.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Core.dll Snibble.cs
+"%CSC%" /nologo /target:winexe /optimize+ /win32icon:assets\Snibble.ico /out:Snibble.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:%WINDIR%\Microsoft.NET\Framework\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs
 if errorlevel 1 (
  echo Build failed. Extract all files to a writable folder first.
  pause

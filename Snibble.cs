@@ -11,10 +11,10 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Diagnostics;
 
-[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.2.0.0")]
 [assembly:System.Reflection.AssemblyProduct("Snibble")]
 [assembly:System.Reflection.AssemblyTitle("Snibble for Windows")]
-class Snibble : Form {
+partial class Snibble : Form {
  NotifyIcon tray;
  bool capturing;
  void RestoreTool(){
@@ -72,7 +72,7 @@ class Snibble : Form {
  }
  static string asset(string name){return Path.Combine(Application.StartupPath,"assets",name);}
  string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),"Snibble");
- int limit=15, delay=850;
+ int limit=200, delay=850;
  Color blue=Color.FromArgb(58,28,229);
  Label status=new Label();
  ListBox stack=new ListBox();
@@ -95,7 +95,7 @@ class Snibble : Form {
   var head=new PictureBox{Image=Image.FromFile(asset("mascot.png")),Bounds=new Rectangle(20,6,86,86),SizeMode=PictureBoxSizeMode.Zoom,BackColor=Color.Transparent,Cursor=Cursors.Hand};
   Controls.Add(head);head.Click+=(s,e)=>CaptureArea(false);
   caption("Snibble",114,10,360,50,24).ForeColor=blue;
-  caption("Pick a tool, then drag over the page",117,60,525,30,10);
+  caption("Scrollzilla detects your browser page automatically",117,60,525,30,10);
   string[] names={"Snip Snap","Scrollzilla","PDF Press","Stack Attack","Snip Stash","Knob Lab"};
   string[] sub={"Capture an area","Auto-scroll + capture","Export stack to PDF","Add PNG or JPG","Open saved shots","Capture settings"};
   string[] icons={"snap","long","page","belly","book","settings"};
@@ -147,7 +147,7 @@ class Snibble : Form {
  }
  void Settings(){
   using(var f=new Form{Text="Knob Lab",ClientSize=new Size(360,175),StartPosition=FormStartPosition.CenterParent,Font=Font,FormBorderStyle=FormBorderStyle.FixedDialog}){
-   var count=new NumericUpDown{Left=235,Top=18,Width=90,Minimum=2,Maximum=60,Value=limit};
+   var count=new NumericUpDown{Left=235,Top=18,Width=90,Minimum=2,Maximum=500,Value=limit};
    var wait=new NumericUpDown{Left=235,Top=60,Width=90,Minimum=400,Maximum=4000,Increment=100,Value=delay};
    var done=new Button{Text="Apply",Bounds=new Rectangle(215,112,110,38),DialogResult=DialogResult.OK};
    f.Controls.AddRange(new Control[]{count,wait,done,new Label{Left=15,Top=18,Width=210,Text="Maximum frames per run"},new Label{Left=15,Top=60,Width=210,Text="Scroll delay (ms)"}});
@@ -172,74 +172,201 @@ class Snibble : Form {
  static bool StopRequested(Rectangle r,IntPtr win){
   return GetForegroundWindow()!=win||!r.Contains(Cursor.Position)||GetAsyncKeyState(27)<0||GetAsyncKeyState(17)<0||GetAsyncKeyState(16)<0||GetAsyncKeyState(18)<0;
  }
+ [StructLayout(LayoutKind.Sequential)] struct BoundsRect {public int Left,Top,Right,Bottom;}
+ delegate bool EnumWindow(IntPtr hwnd,IntPtr param);
+ [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr hwnd,EnumWindow callback,IntPtr param);
+ [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
+ [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd,out BoundsRect rect);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd,StringBuilder name,int size);
+ [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr hwnd,uint flags);
+ [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point p);
+ static string WindowClass(IntPtr hwnd){
+  var name=new StringBuilder(256);GetClassName(hwnd,name,name.Capacity);return name.ToString();
+ }
+ static Rectangle WindowBox(IntPtr hwnd){
+  BoundsRect r;
+  return GetWindowRect(hwnd,out r)?Rectangle.FromLTRB(r.Left,r.Top,r.Right,r.Bottom):Rectangle.Empty;
+ }
+ internal static Rectangle BrowserArea(IntPtr win){
+  string cls=WindowClass(win);
+  if(!cls.StartsWith("Chrome_WidgetWin_")&&cls!="MozillaWindowClass")return Rectangle.Empty;
+  var outer=Rectangle.Intersect(WindowBox(win),Screen.FromHandle(win).WorkingArea);
+  Rectangle best=Rectangle.Empty;
+  EnumChildWindows(win,(hwnd,param)=>{
+   if(IsWindowVisible(hwnd)&&WindowClass(hwnd)=="Chrome_RenderWidgetHostHWND"){
+    var b=Rectangle.Intersect(WindowBox(hwnd),outer);
+    if(b.Width*b.Height>best.Width*best.Height)best=b;
+   }
+   return true;
+  },IntPtr.Zero);
+  if(best.Width<200||best.Height<300){
+   // Read only the visible document boundary, never the page contents.
+   var el=System.Windows.Automation.AutomationElement.FromPoint(new System.Windows.Point(outer.Left+outer.Width/2,outer.Top+outer.Height/2));
+   for(int i=0;el!=null&&i<40;i++,el=System.Windows.Automation.TreeWalker.ControlViewWalker.GetParent(el)){
+    if(el.Current.NativeWindowHandle==win.ToInt32())break;
+    if(el.Current.ControlType!=System.Windows.Automation.ControlType.Document)continue;
+    var b=el.Current.BoundingRectangle;
+    if(!b.IsEmpty)best=Rectangle.Intersect(outer,Rectangle.FromLTRB((int)Math.Ceiling(b.Left),(int)Math.Ceiling(b.Top),(int)b.Right,(int)b.Bottom));
+   }
+  }
+  if(best.Height<300||best.Width<200)return Rectangle.Empty;
+  best.Width-=Math.Max(16,SystemInformation.VerticalScrollBarWidth);
+  return best;
+ }
+ static async Task<bool> WaitCapture(int ms,Rectangle r,IntPtr win){
+  for(int t=0;t<ms;t+=50){
+   await Task.Delay(Math.Min(50,ms-t));
+   if(StopRequested(r,win))return false;
+  }
+  return true;
+ }
  async void CaptureArea(bool scroll){
   if(capturing||!Enabled)return;
-  if(scroll&&MessageBox.Show(this,"Drag inside the webpage, excluding fixed headers and scrollbars. Snibble will move the pointer to the middle and scroll down. Keep the page in front. Move the pointer outside the selection or hold Esc to stop. Captures save in Pictures\\Snibble.","Scrollzilla",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
-  capturing=true;Hide();int first=files.Count;string result="Cancelled";
+  capturing=true;stripIndex=0;Hide();int first=files.Count;string result="Cancelled";
   try{
-   await Task.Delay(450);
-   Rectangle r;
-   using(var pick=new Picker()){if(pick.ShowDialog()!=DialogResult.OK)return;r=pick.Area;}
-   await Task.Delay(400);
+   await Task.Delay(350);
+   Rectangle r,auto=Rectangle.Empty;
+   var target=GetForegroundWindow();
+   if(scroll){
+    var lookup=Task.Run(()=>BrowserArea(target));
+    if(await Task.WhenAny(lookup,Task.Delay(1600))==lookup&&lookup.Status==TaskStatus.RanToCompletion)auto=lookup.Result;
+    if(GetForegroundWindow()!=target)auto=Rectangle.Empty;
+   }
+   using(var pick=new Picker(auto,scroll)){if(pick.ShowDialog()!=DialogResult.OK)return;r=pick.Area;}
+   await Task.Delay(350);
    if(scroll&&(r.Height<300||r.Width<150)){result="Choose an area at least 150 x 300 pixels";return;}
    Directory.CreateDirectory(folder);
    var win=GetForegroundWindow();
    string path=Path.Combine(folder,DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
-   if(scroll){Cursor.Position=new Point(r.Left+r.Width/2,r.Top+r.Height/2);await Task.Delay(300);}
-   byte[] prev=null;
-   for(int i=0;i<(scroll?limit:1);i++){
-    if(scroll&&StopRequested(r,win)){result="Stopped";break;}
-    using(var frame=Grab(r)){
-     var data=scroll?Pixels(frame):null;
-     int cut=prev==null?0:Overlap(prev,data,r.Width,r.Height);
-     if(cut==r.Height){result="No further movement detected";break;}
-     string file=path+"-"+(i+1).ToString("D2")+".png";
-     using(var part=frame.Clone(new Rectangle(0,cut,r.Width,r.Height-cut),PixelFormat.Format32bppRgb))part.Save(file,ImageFormat.Png);
-     files.Add(file);prev=data;result=scroll?"Frame limit reached":"Shot saved";
-     if(i>0&&cut==0){result="Overlap uncertain. Check the last shot before exporting";break;}
-    }
-    if(!scroll||i+1==limit)break;
-    if(StopRequested(r,win)){result="Stopped";break;}
-    mouse_event(0x800,0,0,-120*Math.Max(1,Math.Min(4,r.Height/280)),UIntPtr.Zero);
-    for(int t=0;t<delay;t+=50){await Task.Delay(50);if(StopRequested(r,win)){result="Stopped";return;}}
+   if(!scroll){using(var b=Grab(r))SaveStrip(b,0,path);result="Shot saved";return;}
+   Point center=new Point(r.Left+r.Width/2,r.Top+r.Height/2);
+   if(win!=target||win==IntPtr.Zero||GetAncestor(WindowFromPoint(center),2)!=win){
+    result="Window changed. Bring the page forward and try again";return;
    }
+   Cursor.Position=center;
+   if(!await WaitCapture(300,r,win)){result="Stopped";return;}
+   result=await ScrollPage(r,win,path);
   }catch(Exception e){result=e.Message;}
   finally{capturing=false;RestoreTool();RefreshList(files.Count-1);status.Text=result+"  /  "+(files.Count-first)+" new images";}
+ }
+ void SaveStrip(Bitmap frame,int cut,string path){
+  string file=path+"-"+(++stripIndex).ToString("D3")+".png";
+  using(var part=frame.Clone(new Rectangle(0,cut,frame.Width,frame.Height-cut),PixelFormat.Format32bppRgb))part.Save(file,ImageFormat.Png);
+  files.Add(file);
+ }
+ int stripIndex;
+ async Task<string> ScrollPage(Rectangle r,IntPtr win,string path){
+  int normal=Math.Max(1,Math.Min(3,r.Height/330)),step=normal;
+  int idle=0,uncertain=0,weak=0;
+  byte[] prev;
+  using(var frame=Grab(r)){prev=Pixels(frame);SaveStrip(frame,0,path);}
+  string reason="Frame limit reached";
+  while(stripIndex<limit){
+   if(StopRequested(r,win)){reason="Stopped";break;}
+   mouse_event(0x800,0,0,-120*step,UIntPtr.Zero);
+   if(!await WaitCapture(delay,r,win))return "Stopped";
+   int cut=0;
+   // Retry the same position before sending another wheel event.
+   for(int attempt=0;attempt<2;attempt++){
+    using(var frame=Grab(r)){
+     byte[] data=Pixels(frame);
+     cut=await Task.Run(()=>Overlap(prev,data,r.Width,r.Height));
+     if(StopRequested(r,win))return "Stopped";
+     if(cut>0&&cut<r.Height||attempt==1){
+      if(cut!=r.Height){SaveStrip(frame,cut,path);prev=data;}
+      break;
+     }
+    }
+    if(!await WaitCapture(Math.Max(350,delay/2),r,win))return "Stopped";
+   }
+   if(cut==r.Height){
+    if(++idle>=2){reason="No further movement detected";break;}
+    step=1;continue;
+   }
+   idle=0;
+   if(cut==0){
+    uncertain++;weak++;step=1;
+    if(weak>=5){reason="No reliable movement after 5 retries";break;}
+   }else{weak=0;step=normal;}
+  }
+  return reason+(uncertain==0?"":" / Review "+uncertain+" full frames");
  }
  static byte[] Pixels(Bitmap b){
   var bits=b.LockBits(new Rectangle(0,0,b.Width,b.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppRgb);
   try{byte[] data=new byte[b.Width*b.Height*4];Marshal.Copy(bits.Scan0,data,0,data.Length);return data;}finally{b.UnlockBits(bits);}
  }
- static int Overlap(byte[] a,byte[] b,int w,int h){
-  double best=0;int shift=-1;
-  for(int d=0;d<=h*4/5;d++){
-   int matches=0,total=0;
-   for(int y=4;y<h-d-4;y+=Math.Max(1,(h-d)/75))
-   for(int x=5;x<w-5;x+=Math.Max(1,w/72)){
-    int k=(y*w+x)*4,l=k+d*w*4;
-    int diff=Math.Abs(a[l]-b[k])+Math.Abs(a[l+1]-b[k+1])+Math.Abs(a[l+2]-b[k+2]);
-    if(diff<18)matches++;
-    total++;
-   }
-   double score=(double)matches/total;
-   if(d==0&&score>.998)return h;
-   if(score>best){best=score;shift=d;}
-  }
-  return shift>0&&best>.965?h-shift:0;
+ static int Diff(byte[] a,int j,byte[] b,int k){
+  return Math.Abs(a[j]-b[k])+Math.Abs(a[j+1]-b[k+1])+Math.Abs(a[j+2]-b[k+2]);
  }
+ // Vote with changed pixels so fixed toolbars and uniform backgrounds can't win.
+ internal static int Overlap(byte[] a,byte[] b,int w,int h){
+  int dx=Math.Max(1,w/55),dy=Math.Max(1,h/84);
+  int changed=0,total=0;
+  for(int y=2;y<h-2;y+=dy)
+  for(int x=w/30;x<w-w/30;x+=dx){
+   int k=4*(y*w+x);total++;
+   if(Diff(a,k,b,k)>30)changed++;
+  }
+  if(changed<=Math.Max(2,total/1000))return h;
+  double best=0;int shift=0;
+  for(int d=1;d<=h*9/10;d++){
+   int votes=0,eligible=0,rows=0,all=0,good=0;
+   for(int y=2;y<h-d-2;y+=dy){
+    int hits=0;
+    for(int x=w/30;x<w-w/30;x+=dx){
+     int k=4*(y*w+x),j=k+4*d*w;
+     int delta=Diff(a,j,b,k);
+     all++;
+     if(delta<30)good++;
+     if(Diff(a,k,b,k)<=30)continue;
+     eligible++;
+     if(delta<24)hits++;
+    }
+    votes+=hits;
+    if(hits>=2)rows++;
+   }
+   if(rows<3||votes<12||good<all*.48)continue;
+   double ratio=(double)votes/(eligible+8);
+   double score=ratio*Math.Sqrt(votes);
+   if(ratio>.36&&score>best){best=score;shift=d;}
+  }
+  if(shift>0)return h-shift;
+  // Small isolated animations at the end of a page shouldn't produce endless copies.
+  return changed<total*.016?h:0;
+ }
+
 }
 class Picker:Form{
  public Rectangle Area;
  Point anchor;bool dragging;
- public Picker(){
+ Rectangle suggested;
+ bool scrollMode;
+ public Picker(Rectangle auto,bool scroll){
+  scrollMode=scroll;
+  suggested=auto;
+  if(!suggested.IsEmpty)suggested.Offset(-SystemInformation.VirtualScreen.Left,-SystemInformation.VirtualScreen.Top);
   StartPosition=FormStartPosition.Manual;FormBorderStyle=FormBorderStyle.None;Bounds=SystemInformation.VirtualScreen;
-  TopMost=true;ShowInTaskbar=false;Cursor=Cursors.Cross;BackColor=Color.Black;Opacity=.36;DoubleBuffered=true;
-  KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape)DialogResult=DialogResult.Cancel;};
-  MouseDown+=(s,e)=>{if(e.Button==MouseButtons.Left){anchor=e.Location;dragging=true;Capture=true;}else DialogResult=DialogResult.Cancel;};
+  TopMost=true;ShowInTaskbar=false;Cursor=Cursors.Cross;BackColor=Color.Black;Opacity=scroll?.64:.36;DoubleBuffered=true;
+  KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape)DialogResult=DialogResult.Cancel;else if(e.KeyCode==Keys.Enter&&!suggested.IsEmpty)AcceptPage();};
+  MouseDown+=(s,e)=>{if(e.Button==MouseButtons.Left){Area=Rectangle.Empty;anchor=e.Location;dragging=true;Capture=true;}else DialogResult=DialogResult.Cancel;};
   MouseMove+=(s,e)=>{if(dragging){Area=Rectangle.FromLTRB(Math.Min(anchor.X,e.X),Math.Min(anchor.Y,e.Y),Math.Max(anchor.X,e.X),Math.Max(anchor.Y,e.Y));Invalidate();}};
-  MouseUp+=(s,e)=>{if(!dragging)return;Capture=false;Area.Offset(Left,Top);DialogResult=Area.Width>=8&&Area.Height>=8?DialogResult.OK:DialogResult.Cancel;};
+  MouseUp+=(s,e)=>{if(!dragging)return;Capture=false;dragging=false;if(Area.Width<6&&Area.Height<6&&suggested.Contains(e.Location)){AcceptPage();return;}Area.Offset(Left,Top);DialogResult=Area.Width>=8&&Area.Height>=8?DialogResult.OK:DialogResult.Cancel;};
  }
+ void AcceptPage(){Area=suggested;Area.Offset(Left,Top);DialogResult=DialogResult.OK;}
  protected override void OnPaint(PaintEventArgs e){
+  if(!dragging&&scrollMode){
+   if(!suggested.IsEmpty){
+    e.Graphics.FillRectangle(Brushes.SteelBlue,suggested);
+    using(var border=new Pen(Color.Cyan,6))e.Graphics.DrawRectangle(border,suggested);
+   }
+   var at=PointToClient(Screen.FromPoint(Cursor.Position).WorkingArea.Location);
+   string msg=suggested.IsEmpty?"Drag over the scrolling area":"Click the highlighted page or press Enter   /   Drag for a custom area";
+   using(var font=new Font("Segoe UI",12,FontStyle.Bold)){
+    var rect=new Rectangle(at.X+10,at.Y+10,660,75);
+    e.Graphics.FillRectangle(Brushes.Black,rect);
+    e.Graphics.DrawString(msg+"\nAuto-scroll saves visible pixels to Pictures\\Snibble. Esc stops.",font,Brushes.White,rect);
+   }
+  }
   if(dragging){e.Graphics.FillRectangle(Brushes.White,Area);e.Graphics.DrawRectangle(Pens.Blue,Area);}
  }
 }
@@ -271,7 +398,7 @@ class Pdf {
  }
  static string Group(string path){
   string key=Path.GetFileNameWithoutExtension(path);
-  if(System.Text.RegularExpressions.Regex.IsMatch(key,@"^\d{8}-\d{6}-\d{3}-\d{2}$"))return Path.Combine(Path.GetDirectoryName(path),key.Substring(0,key.Length-3));
+  if(System.Text.RegularExpressions.Regex.IsMatch(key,@"^\d{8}-\d{6}-\d{3}-\d{2,3}$"))return Path.Combine(Path.GetDirectoryName(path),key.Substring(0,key.LastIndexOf('-')));
   return null;
  }
  void Render(List<string> files){
