@@ -16,6 +16,7 @@ Write-Output "SHA256 $hash"
 if (!$TestInstall) { return }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:ImageOS -notlike 'win*') { throw 'Installation tests require a disposable GitHub runner' }
 function Run-Checked($exe,$options) {
+  Write-Output "Testing $exe $options"
   $p = Start-Process -FilePath $exe -ArgumentList $options -PassThru
   if (!$p.WaitForExit(45000)) { throw "Timeout running $exe" }
   if ($p.ExitCode -ne 0) { throw "$exe exited with $($p.ExitCode)" }
@@ -25,15 +26,23 @@ $startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'Snibble.lnk'
 $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Snibble.lnk'
 $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Snibble.lnk'
 $flags = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+function Uninstall-TestApp {
+  $uninstaller = Get-ChildItem -LiteralPath $dir -Filter 'unins*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  if (!$uninstaller) { throw 'Uninstaller missing' }
+  Run-Checked $uninstaller.FullName $flags
+  for ($i=0; $i -lt 40 -and (Test-Path "$dir\Snibble.exe"); $i++) { Start-Sleep -Milliseconds 250 }
+  if (Test-Path "$dir\Snibble.exe") { throw 'Removal incomplete' }
+  Start-Sleep -Seconds 2
+}
 Run-Checked $setup $flags
 if ((Test-Path $startup) -or !(Test-Path $desktop) -or !(Test-Path $menu)) { throw 'Unexpected default shortcuts' }
 Run-Checked "$dir\Snibble.exe" '--self-test'
-Run-Checked "$dir\unins000.exe" $flags
+Uninstall-TestApp
 Run-Checked $setup "$flags /TASKS=autostart"
 if (!(Test-Path $startup)) { throw 'Startup link missing' }
 $link = (New-Object -ComObject WScript.Shell).CreateShortcut($startup)
 if ($link.Arguments -ne '--tray' -or $link.TargetPath -ne "$dir\Snibble.exe") { throw 'Incorrect startup target' }
-Run-Checked "$dir\unins000.exe" $flags
+Uninstall-TestApp
 foreach ($file in @($desktop,$menu,$startup,"$dir\Snibble.exe")) {
  if (Test-Path $file) { throw "Uninstall left $file" }
 }
