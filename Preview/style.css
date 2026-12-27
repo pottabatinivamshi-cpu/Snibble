@@ -385,3 +385,35 @@ body,#window{background:var(--sheet)}
 .buildinfo a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:840px){.buildinfo{text-align:center}}
 @media(max-width:480px){.actions{flex-direction:column}.download{padding:14px 24px}}
+
+.starRepo{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.7px solid var(--ink);border-radius:100px;padding:10px 18px;font-weight:700;white-space:nowrap;transition:background .24s,transform .24s}
+.starRepo svg{width:23px;height:23px;fill:#ffe35c;stroke-width:2.4;transition:transform .35s var(--curve)}
+.starRepo:hover{background:#ffe35c;transform:translateY(-2px)}
+.starRepo:hover svg{fill:white;transform:rotate(-20deg) scale(1.12)}
+#install{border-top:2px dashed #29261f55;background-image:linear-gradient(#3717ed0a 1px,transparent 1px),linear-gradient(90deg,#3717ed0a 1px,transparent 1px);background-size:36px 36px;padding:clamp(62px,7vw,114px) 0}
+.setupLayout{display:grid;grid-template-columns:40% 55%;gap:5%;align-items:center;max-width:1200px}
+.setupArt{position:relative;text-align:center}
+.scribble{font:400 clamp(22px,2.25vw,34px)/1.5 Hand,sans-serif;transform:rotate(-6deg);color:var(--blue)}
+.curl{position:absolute;top:22%;left:1%;width:21%;stroke:var(--blue);stroke-width:3}
+#guideBuddy{display:block;width:68%;margin:7% auto 0;animation:float 5.5s ease-in-out infinite}
+#guideBuddy img{width:100%}
+.setupCopy h2{font:400 clamp(46px,5vw,78px)/1.12 Chunk,sans-serif}
+.setupCopy>p{color:#504c46;margin-top:8px}
+.setupCopy ol{list-style:none;counter-reset:install;margin:28px 0;padding:0}
+.setupCopy li{position:relative;counter-increment:install;border-top:1px solid #29261f42;padding:16px 0 16px 65px}
+.setupCopy li:before{content:counter(install);position:absolute;left:2px;top:19px;width:39px;height:37px;text-align:center;font:400 21px/36px Hand,sans-serif;border:2px solid var(--blue);border-radius:51% 45% 48% 42%;transform:rotate(-9deg);color:var(--blue)}
+.setupCopy h3{margin:0 0 3px;font:700 1.23rem DM,sans-serif;letter-spacing:-.035em}
+.setupCopy li p{max-width:46ch;font-weight:400}
+.setupCopy .actions{margin-top:14px}
+@media(min-width:841px) and (max-width:1050px){nav{gap:15px;font-size:14px}header .starRepo{padding:8px 11px;font-size:14px}}
+@media(max-width:840px){
+ header .starRepo{margin-left:auto;font-size:14px;padding:8px 12px}
+ .setupLayout{display:flex;flex-direction:column;gap:15px;max-width:580px}
+ .setupArt{width:min(100%,330px)}
+ #guideBuddy{width:48%;margin-top:6%}
+ .curl{left:6%;top:34%}
+ .setupCopy h2,.setupCopy>p{text-align:center}
+ .setupCopy li{padding-left:55px}
+ .setupCopy .actions{gap:18px}
+}
+@media(max-width:365px){header .starRepo{font-size:12px;gap:4px;padding:7px 9px}header .brand img:last-child{width:82px}.scribble{font-size:19px}}

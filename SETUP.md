@@ -19,7 +19,7 @@ Get-FileHash "$HOME/Downloads/Snibble-Setup.exe" -Algorithm SHA256
 
 Use Windows 10 or 11 with Microsoft .NET Framework 4.8 and its C# compiler. Extract the complete repository into a writable folder. Keep the launcher, Snibble.cs and assets together.
 
-If you have Git and access to the private repository, run these commands in PowerShell.
+If you have Git, run these commands in PowerShell.
 
 ```powershell
 git clone https://github.com/pottabatinivamshi-cpu/Snibble.git

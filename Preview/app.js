@@ -263,4 +263,4 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  reveal.unobserve(e.target)
  if(!paused)move(e.target,{opacity:[0,1],transform:['translateY(28px)','translateY(0px)']},{duration:.68})
 }),{threshold:.18})
-$$('.theatre,.calendar,.story').forEach(el=>reveal.observe(el))
+$$('.theatre,.calendar,.story,.setupLayout').forEach(el=>reveal.observe(el))

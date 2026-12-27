@@ -37,7 +37,7 @@ function rig(container){
  img.replaceWith(layer)
 }
 function installCharacters(){
- document.querySelectorAll('#buddy,.face,.aside').forEach(el=>{
+ document.querySelectorAll('#buddy,#guideBuddy,.face,.aside').forEach(el=>{
   if(el.querySelector('img'))rig(el)
  })
 }
@@ -47,7 +47,7 @@ let frame=0,point=null
 function follow(){
  frame=0
  if(still||paused)return
- const root=dialog.open?dialog:traveller
+ const root=dialog.open?dialog:main
  const jobs=[]
  for(const el of root.querySelectorAll('.character')){
   const box=el.getBoundingClientRect()
@@ -75,7 +75,7 @@ dialog.addEventListener('close',reset)
 document.addEventListener('scene',queue)
 function react(){
  if(still||paused)return
- const active=dialog.open?dialog:traveller
+ const active=dialog.open?dialog:main
  active.querySelectorAll('.character').forEach(el=>{
   el.classList.add('beat')
   clearTimeout(el.endBeat)
