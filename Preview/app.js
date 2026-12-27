@@ -104,7 +104,7 @@ const pen=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,tar
 $$('.swish path,#why svg path').forEach(el=>pen.observe(el))
 const go=(key,text,cl='plain')=>'<button class="'+cl+'" data-open="'+key+'">'+text+'</button>'
 const row=(s)=>'<div class="row">'+s+'</div>'
-const titles={desk:'Snibble',...Object.fromEntries(tools),find:'Snip Stash',keys:'Shortcuts',credits:'Credits',view:'Saved shot',print:'PDF preview'}
+const titles={desk:'Snibble',...Object.fromEntries(tools),find:'Snip Stash',keys:'Shortcuts',view:'Saved shot',print:'PDF preview'}
 function renderShots(query=''){
  const words=query.toLowerCase().trim().split(/\s+/)
  $('#results').innerHTML=samples.map((s,i)=>words.every(word=>(s.title+' '+s.text+' '+s.source).toLowerCase().includes(word))?'<button data-view="'+i+'">'+artwork(i)+'<b>'+s.title+'</b><small>'+s.text+'</small></button>':'').join('')||'<p>No matches in the two samples</p>'
@@ -150,13 +150,11 @@ function openPanel(mode){
   break
  case 'keys':
   content.innerHTML='<p>Use these shortcuts while the preview is in focus</p><div class="line">Toggle the menu <div><kbd>Alt</kbd> twice</div></div>'+tools.map(([id,name,desc],i)=>'<button class="line key" data-open="'+id+'">'+icon(id)+name+' · '+desc+'<kbd>'+(i+1)+'</kbd></button>').join('')+'<div class="line">Close the window <kbd>Esc</kbd></div>';break
- case 'credits':
-  content.innerHTML='<p>Snibble is an interactive Windows concept with sample captures</p><p>Original inspiration, paper and type assets from <a href="https://github.com/How2Invade/gobble" target="_blank" rel="noopener">Gobble by Meet Mangaonkar</a> · <a href="Gobble-LICENSE.txt">MIT license</a></p><p>Motion by <a href="motion-license.txt">Motion</a> · Fonts by <a href="dm-sans-license.txt">DM Sans</a>, <a href="chewy-license.txt">Chewy</a>, <a href="OFL-GloriaHallelujah.txt">Gloria Hallelujah</a> and <a href="LICENSE-HomemadeApple.txt">Homemade Apple</a></p>';break
  }
  if(!dialog.open){dialog.showModal();rest()}
  dialog.scrollTop=0
  $('#close').focus({preventScroll:true})
- const notes={desk:"What catches your eye?",keys:"My kind of piano",snap:"Just the good bit",long:"How far does it go?",page:"Mind the fold",belly:"Which goes first?",book:"Where did I put it?",find:"Aha, the picnic!",settings:"My tempo, your call",view:"Worth a second look",print:"Ready for paper?",credits:"Cue the credits"}
+ const notes={desk:"What catches your eye?",keys:"My kind of piano",snap:"Just the good bit",long:"How far does it go?",page:"Mind the fold",belly:"Which goes first?",book:"Where did I put it?",find:"Aha, the picnic!",settings:"My tempo, your call",view:"Worth a second look",print:"Ready for paper?"}
  $('.aside span').textContent=notes[mode]
  move($('.aside'),{opacity:[0,1],transform:['translateY(-8px)','translateY(0px)']})
  if(mode!=='desk')move(content,{opacity:[0,1],transform:['translateY(7px)','translateY(0px)']},{duration:.24})

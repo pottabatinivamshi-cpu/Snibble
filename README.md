@@ -1,9 +1,6 @@
 # Snibble
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-  <img src="docs/assets/hero-light.svg" width="100%" alt="Snibble for Windows — One long scroll, one tidy PDF">
-</picture>
+![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
   <a href="SETUP.md"><img src="docs/assets/platform.svg" alt="Windows 10 and 11"></a>
@@ -25,9 +22,9 @@
 
 ## Walkthrough
 
-[Interactive preview](Preview/index.html) · [Open the sample PDF](Preview/weekend.pdf)
+[Open the live demo](https://snibble.vercel.app/) · [Open the sample PDF](Preview/weekend.pdf)
 
-Open the extracted `Preview/index.html` in Edge or Chrome. Choose **Try the tools → Watch scroll to PDF**. Switch to the coffee recipe to replay with a different page. The website simulates the flow with sample documents. Only the Windows utility captures your screen.
+Open the live demo or launch `Preview/index.html` locally. Choose **Try the tools → Watch scroll to PDF**. Switch to the coffee recipe to replay with a different page. The website simulates the flow with sample documents. Only the Windows utility captures your screen.
 
 <details open>
 <summary><b>Explore a sample capture</b></summary>
@@ -85,4 +82,4 @@ The [Windows source](Snibble.cs) compares sampled RGB values between frames. If 
 
 The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. Windows compilation and live capture still need validation.
 
-[Setup and first-run checks](SETUP.md) · [Original user guide](README.txt) · [Gobble asset notice](Preview/Gobble-LICENSE.txt) · [Motion notice](Preview/motion-license.txt)
+[Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)

@@ -45,4 +45,4 @@ The Preview folder contains a browser demonstration. Return to the repository ro
 
 ## Website
 
-Open Preview/index.html locally for the interactive mockup. For Vercel use the repository root with the Other preset and the Preview output directory defined in [vercel.json](vercel.json). No build step, account keys or database are required by the site. Deploy only the contents of Preview.
+Open Preview/index.html locally for the interactive mockup. The [live website](https://snibble.vercel.app/) deploys from the `Preview` directory on Vercel using the Other preset, with no build step. The Windows source stays outside the website root.

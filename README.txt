@@ -46,5 +46,4 @@ The stack resets on exit. Removing rows does not delete saved files.
 Preview\index.html is the separate interactive website mockup with animated
 mascot, sample documents and demo shortcuts. The desktop utility uses a
 static mascot and buttons. Website shortcuts and sample text search are
-preview features. Paper texture and font credits are in Preview, including
-Gobble-LICENSE.txt. All source and assets are local.
+preview features.
