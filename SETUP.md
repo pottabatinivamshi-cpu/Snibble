@@ -33,11 +33,11 @@ The launcher builds Snibble.exe on first use. Later launches reuse that file. Af
 
 1. Open an ordinary, non-sensitive page behind Snibble. Hide notifications and keep the page on one monitor.
 2. Choose **Snip Snap**, drag a rectangle and check the PNG in **Snip Stash**. Clear the stack before the next test.
-3. Choose **Scrollzilla**. Drag a box at least 150 × 300 pixels inside the page, excluding fixed headers and scrollbars.
+3. Choose **Scrollzilla**. Click the highlighted page or press **Enter** to accept it. If your browser does not expose a document area or you prefer a smaller selection, drag a box at least 150 × 300 pixels.
 4. Leave the mouse inside the box. To stop early, hold **Esc** or move outside the box. Snibble leaves the page at its new scroll position.
 5. Inspect the strips. Use **Up**, **Down** and **Remove** before choosing **Save PDF**. Open the exported file and check the first and last lines.
 
-The default run allows 15 frames with an 850 ms delay. Captures stay under Pictures → Snibble. Clearing the stack does not delete PNGs. Settings and stack order reset on exit.
+The default run allows 200 frames with an 850 ms delay. Captures stay under Pictures → Snibble. Clearing the stack does not delete PNGs. Settings and stack order reset on exit.
 
 ## Troubleshooting
 

@@ -12,22 +12,21 @@ and run the launcher again. No admin access or online services are required.
 Target: Windows 10 or 11 with .NET Framework 4.8 and its csc.exe.
 If launch fails, run the CMD from a command prompt and note the message.
 Managed devices may restrict locally built applications.
-This beta was packaged on Linux. Windows compilation and live capture have
-not been tested. Test with an ordinary non-sensitive page first.
+Test with an ordinary non-sensitive page first.
 
 CAPTURE A WEBSITE
 1. Open your page, let it load and scroll to the desired starting point.
    Put Snibble in front of that window. Keep other windows out of the way.
-2. Pick Scrollzilla, accept the capture prompt, then drag a rectangle over
-   the scrolling content. Keep browser tabs, scrollbars and fixed headers
-   outside. Use one monitor and select at least 150 x 300 pixels.
-3. Release. The pointer moves to the middle and sends wheel input. Leave
+2. Pick Scrollzilla. Click the highlighted browser page or press Enter.
+   If there is no highlight or you need a custom area, drag a rectangle
+   at least 150 x 300 pixels on one monitor.
+3. The pointer moves to the middle and sends wheel input. Leave
    it there. To stop, hold Esc or move outside the selected rectangle.
    The original scroll position is not restored. Keep notifications off
    as anything covering the selected area can appear in the images.
 4. The first view and each new strip save under Pictures\Snibble as PNGs.
    Check the stack. A short strip after a full image is normal. Scrollzilla
-   stops on unchanged content, uncertain overlap or the frame limit.
+   stops on repeated stalls, persistent uncertainty or the frame limit.
    For a slow page increase the delay in Knob Lab. Animated, sticky, zoomed
    or repetitive content may cause duplicates, gaps or an early stop.
 5. Pick Save PDF. Consecutive strips from the same capture are assembled

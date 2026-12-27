@@ -20,7 +20,7 @@
 
 1. Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) for Windows 10 or 11 with .NET Framework 4.8. This beta is unsigned. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
 2. Run the installer. Choose a desktop shortcut and optionally start Snibble in the tray at sign-in.
-3. Put a page behind Snibble, open **Scrollzilla** and drag around the scrolling content. Hold **Esc** to stop.
+3. Put a page behind Snibble, open **Scrollzilla** and press **Enter** to accept the highlighted page. You can also drag a custom area. Hold **Esc** to stop.
 4. Review the stack, remove any repeated section and click **Save PDF**.
 
 ## Walkthrough
@@ -61,7 +61,7 @@ Open the live demo or launch `Preview/index.html` locally. Choose **Try the tool
   <img src="docs/assets/capture-flow.png" width="640" alt="Snip Snap saves one PNG. Scrollzilla trims overlapping frames into PNG strips. Review and reorder these captures or imported PNG and JPEG files, then export a PDF.">
 </p>
 
-The [Windows source](Snibble.cs) compares sampled RGB values between frames. If overlap is uncertain, it keeps the last full frame and stops for review. Consecutive strips from one run are grouped for pagination.
+The [Windows source](Snibble.cs) compares sampled RGB values between frames. The matcher uses changed pixels to ignore fixed headers. It retries uncertain overlaps, retains unmatched frames for review and reduces the wheel step. The default limit is 200 frames. Consecutive strips from one run are grouped for pagination.
 
 ## Tech stack
 
@@ -74,6 +74,6 @@ The [Windows source](Snibble.cs) compares sampled RGB values between frames. If 
 
 ## Beta notes
 
-The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. The [Windows build](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/windows.yml) checks installation, tray initialization, PDF export and removal. Live scrolling still needs testing on a physical desktop.
+The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. The [Windows build](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/windows.yml) checks installation, tray initialization, PDF export and removal. The regression test checks a long Chrome page with a sticky header and animated widget, including the final footer and total image height.
 
 [Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)
