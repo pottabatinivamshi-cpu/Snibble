@@ -98,3 +98,111 @@ function blink(){
 setTimeout(blink,2300)
 window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')reset()},passive)
 window.addEventListener('pointercancel',reset,passive)
+
+// Guide mascot travels from its installation dock to a sticky feeding stage.
+function snackBreak(){
+ const run=$('.snackRun'), stage=$('.snackStage'), target=$('.snackTarget')
+ const dock=$('.snackDock'), head=$('#guideBuddy'), face=$('.character',head)
+ const svg=$('svg',face)
+ svg.insertAdjacentHTML('beforeend',`
+ <g class="jaw" style="display:none">
+  <clipPath id="snackLips"><ellipse cx="530" cy="940" rx="128" ry="103"/></clipPath>
+  <g clip-path="url(#snackLips)" stroke="#100807" stroke-width="6">
+   <ellipse cx="530" cy="940" rx="130" ry="106" fill="#100807"/>
+   <path fill="#ed4241" d="M410 1018Q451 962 523 988Q584 954 652 1010V1050H410Z"/>
+   <path fill="#fff6e3" d="M395 813H665V880Q612 900 590 888Q545 901 524 890Q479 900 462 888Q418 897 395 878Z M462 888L466 842M524 890V827M590 888L585 839 M425 1050V1021Q457 1008 481 1020Q516 1007 537 1020Q574 1006 594 1018Q622 1009 645 1023V1060Z M481 1020V1050M537 1020V1051M594 1018V1048"/>
+  </g>
+  <ellipse cx="530" cy="940" rx="128" ry="103" stroke="#100807" stroke-width="12"/>
+ </g>`)
+ const jaw=$('.jaw',head)
+ const cards=Array.from({length:4},()=>$('.snackCards').appendChild(document.createElement('div')))
+ const shots=['weekend.webp','coffee.webp','hills.webp','weekend.webp','coffee.webp','snibble-windows.jpg']
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
+ let raf=0,last=0,clock=.46,finish=null,visible=false
+ function wake(){if(!raf&&visible&&!document.hidden&&!dialog.open&&!run.hidden)raf=requestAnimationFrame(draw)}
+ function draw(now){
+  raf=0
+  if(!visible||document.hidden||dialog.open||run.hidden){last=0;return}
+  const dt=last?Math.min(60,now-last):0
+  last=now
+  const origin=dock.getBoundingClientRect(), end=target.getBoundingClientRect()
+  const bounds=run.getBoundingClientRect(), h=stage.offsetHeight
+  const progress=-bounds.top/(bounds.height-h)
+  const mobile=innerWidth<=840
+  const travel=smooth((h*.35-origin.top)/(end.top-origin.top-h*.15))
+  const slide=smooth((h-bounds.top)/(.94*h))
+  const startX=origin.left+origin.width/2, startY=origin.top+origin.height/2
+  const reach=end.left+end.width/2-startX
+  // Tuck into the margin while crossing the installation steps on phones.
+  const tuck=mobile?smooth(travel*6)*(1-slide):0
+  const x=reach*slide+tuck*(bounds.width-startX-18)
+  const y=(end.top+end.height/2-startY)*travel
+  const size=(origin.width+(end.width-origin.width)*slide)*(1-tuck)+tuck*36
+  const feeding=progress>-.20 && progress<.68
+  if(feeding)finish=null
+  if(progress>=.68&&finish===null)finish=Math.ceil(clock)
+  if(progress>=.88)clock=finish
+  const playing=feeding||(finish!==null&&clock<finish&&progress>=.68)
+  const speed=finish===null?1:1.7
+  if(playing)clock=Math.min(finish??Infinity,clock+dt*speed/1050)
+  const full=progress>=.68&&clock>=finish
+  const flying=travel>0&&!full
+  head.classList.toggle('flying',flying)
+  head.classList.toggle('satisfied',full)
+  stage.classList.toggle('full',full)
+  head.style.pointerEvents=travel>0&&slide<1?'none':''
+  const active=playing&&!full
+  head.classList.toggle('chewing',active)
+  const phase=clock%1
+  const open=active?smooth((phase-.40)/.40)*(1-smooth((phase-.94)/.06)):0
+  const dip=active?Math.sin(phase*Math.PI*2)*size*.021:0
+  const lean=active?(Math.floor(clock)%2?1:-1)*open*5:0
+  head.style.transform=travel?`translate3d(${x}px,${y+dip}px,0) scale(${size/origin.width}) rotate(${lean}deg)`:''
+  jaw.style.display=active?'':'none'
+  jaw.style.transform=`scale(${.42+open*.58},${.06+open*.94})`
+  if(active){
+   face.style.setProperty('--bounce',(-open*20)+'px')
+   const angle=lean*Math.PI/180
+   const mouthX=x-reach+size*(-.077*Math.cos(angle)-.25*Math.sin(angle))
+   const mouthY=startY+y+dip-end.top-end.height/2+size*(.25*Math.cos(angle)-.077*Math.sin(angle))
+   for(let i=0;i<4;i++){
+    const n=Math.floor(clock)+i+1, card=cards[n%4]
+    const remaining=n-clock, t=1-remaining/4, side=n%2?-1:1
+    const path=t*Math.PI
+    const distance=(1-t)*.55+.22*Math.sin(path)
+    const dx=side*bounds.width*distance*(1-.75*smooth(1-remaining))
+    const dy=(n%4<2?1:-1)*Math.sin(path)*h*.225-size*.13*Math.sin(path)
+    const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.83)
+    if(card.dataset.index!==String(n)){
+     card.dataset.index=n
+     card.style.backgroundImage='url('+shots[n%shots.length]+')'
+     card.style.backgroundPosition=n%6===3||n%6===4?'center bottom':'center top'
+    }
+    card.style.opacity=smooth(t*6)*smooth(slide*3-2)*(finish!==null&&n>finish?clamp((finish-clock)*3):1)
+    card.style.transform=`translate(-50%,-50%) translate3d(${mouthX+dx}px,${mouthY+dy}px,0) perspective(650px) rotateY(${side*(68-106*t)}deg) rotateZ(${side*(13-32*t)}deg) scale(${zoom})`
+   }
+   wake()
+  }else{
+   last=0
+   for(const card of cards)card.style.opacity=0
+  }
+ }
+ function sync(){
+  run.hidden=paused||still
+  if(run.hidden){
+   head.style.transform=head.style.pointerEvents=''
+   head.classList.remove('flying','chewing','satisfied')
+   jaw.style.display='none'
+  }else wake()
+ }
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe($('#install'))
+ new ResizeObserver(wake).observe(dock)
+ window.addEventListener('scroll',wake,passive)
+ window.addEventListener('resize',wake)
+ document.addEventListener('visibilitychange',wake)
+ dialog.addEventListener('close',wake)
+ document.addEventListener('scene',sync)
+ sync()
+}
+snackBreak()

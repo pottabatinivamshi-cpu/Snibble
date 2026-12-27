@@ -395,7 +395,9 @@ body,#window{background:var(--sheet)}
 .setupArt{position:relative;text-align:center}
 .scribble{font:400 clamp(22px,2.25vw,34px)/1.5 Hand,sans-serif;transform:rotate(-6deg);color:var(--blue)}
 .curl{position:absolute;top:22%;left:1%;width:21%;stroke:var(--blue);stroke-width:3}
-#guideBuddy{display:block;width:68%;margin:7% auto 0;animation:float 5.5s ease-in-out infinite}
+.snackDock{width:68%;margin:7% auto 0;aspect-ratio:1}
+#guideBuddy{display:block;width:100%;position:relative;z-index:3;transform-origin:center}
+#guideBuddy:not(.flying) .character svg{animation:float 5.5s ease-in-out infinite}
 #guideBuddy img{width:100%}
 .setupCopy h2{font:400 clamp(46px,5vw,78px)/1.12 Chunk,sans-serif}
 .setupCopy>p{color:#504c46;margin-top:8px}
@@ -410,7 +412,7 @@ body,#window{background:var(--sheet)}
  header .starRepo{margin-left:auto;font-size:14px;padding:8px 12px}
  .setupLayout{display:flex;flex-direction:column;gap:15px;max-width:580px}
  .setupArt{width:min(100%,330px)}
- #guideBuddy{width:48%;margin-top:6%}
+ .snackDock{width:48%;margin-top:6%}
  .curl{left:6%;top:34%}
  .setupCopy h2,.setupCopy>p{text-align:center}
  .setupCopy li{padding-left:55px}
@@ -429,3 +431,27 @@ body,#window{background:var(--sheet)}
 .guides a{display:block;width:fit-content;padding:8px 0;font-size:1.15rem}
 .guide> a:first-child{display:inline-flex;align-items:center;gap:14px}
 .guide p+p{margin-top:16px}
+
+/* Screenshot snack break */
+#install:has(.snackRun:not([hidden])){padding-bottom:0}
+.snackRun{height:215svh;margin-top:6vh}
+.snackStage{position:sticky;top:0;height:100svh;display:grid;place-items:center;--head:min(54vw,40svh,390px)}
+.snackTarget{width:var(--head);aspect-ratio:1}
+.snackNote,.snackHint{position:absolute;text-align:center}
+.snackNote{bottom:calc(51% + var(--head)/2);width:100%;display:grid;place-items:center;line-height:1.35}
+.snackNote span{grid-area:1/1;transition:opacity .32s,transform .45s var(--curve)}
+.snackNote svg{position:absolute;left:calc(50% + min(25vw,145px));top:78%;width:min(14vw,9svh);stroke-width:4}
+.snackHint{bottom:8%;font:400 18px Hand,sans-serif;transition:opacity .3s}
+.snackStage:not(.full) span:last-of-type,.snackStage.full span:first-child{opacity:0;transform:translateY(14px) rotate(4deg)}
+.full .snackHint{opacity:0}
+.snackCards{position:absolute;inset:0;pointer-events:none;z-index:4}
+.snackCards div{position:absolute;left:50%;top:50%;width:clamp(95px,23vw,250px);aspect-ratio:1.52;background:#fff center/cover;border:4px solid white;border-radius:6px;box-shadow:0 6px 16px #291d1026,0 0 0 1px #2d211727;will-change:transform}
+#guideBuddy.flying .character{transform:none}
+#guideBuddy.chewing .mouth,#guideBuddy.chewing .happy{opacity:0}
+#guideBuddy.satisfied .happy{opacity:1;transform:scale(1.2)}
+#guideBuddy.satisfied .mouth{opacity:0}
+#guideBuddy.chewing .expression{opacity:1}
+#guideBuddy.chewing .brow{transform:translateY(-28px) rotate(-4deg)}
+#guideBuddy.chewing .cup{animation:none;transform:translateY(var(--bounce))}
+#guideBuddy .jaw{transform-origin:530px 940px}
+@media(max-height:460px){.snackNote{font-size:17px}.snackHint{font-size:14px;bottom:3%}}
