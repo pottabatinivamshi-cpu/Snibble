@@ -3,8 +3,8 @@
 ![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
-  <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Download-Windows%20EXE-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
-  <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Beta-Windows%20EXE-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <br>
   <a href="#walkthrough"><img alt="See Walkthrough" src="https://img.shields.io/badge/See-Walkthrough-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
@@ -13,6 +13,8 @@
 </p>
 
 **Capture a scrolling page, review the strips and save a PDF on Windows.** Snibble works with visible pixels, so you can use it across apps without installing a browser extension or downloading an AI model.
+
+**Microsoft Store** · In preparation. The [MSIX preview](store/README.md) is for packaging review. The unsigned EXE remains available for beta testing. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
 ## Quick start
 

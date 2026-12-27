@@ -460,3 +460,11 @@ body,#window{background:var(--sheet)}
 #guideBuddy.chewing .cup{animation:none;transform:translateY(var(--bounce))}
 #guideBuddy .jaw{transform-origin:530px 940px}
 @media(max-height:460px){.snackNote{font-size:17px}.snackHint{font-size:14px;bottom:3%}}
+
+/* The EXE is the secondary beta channel while Store certification is pending. */
+.actions .try{background:#ffe35c;color:#29261f;border:2px solid #29261f;box-shadow:0 3px #29261f}
+.actions .try:hover{background:#ffec92}
+.actions .download{background:#f7f2ea;box-shadow:none;font-size:1rem}
+.actions .download:hover{background:white}
+.setupCopy .storeStatus{font:400 1rem Hand,sans-serif;color:var(--blue)}
+footer a[href="privacy.html"]{text-decoration:underline;text-underline-offset:4px}
