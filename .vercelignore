@@ -1,0 +1,7 @@
+assets/
+docs/
+*.cs
+*.cmd
+*.exe
+*.md
+*.txt

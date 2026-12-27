@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snibble — Your screenshot sidekick for Windows</title>
+<meta name="description" content="Try Snibble’s six-tool toolbox on a sample Windows desktop">
+<link rel="icon" href="snibble.webp">
+<link rel="preload" href="snibble.webp" as="image">
+<link rel="preload" href="gloria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script><script defer src="app.js"></script>
+<script defer src="character.js"></script></head>
+<body><svg width="0" height="0" style="position:absolute">
+<symbol id="snap" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#ffcb44" d="M4 14h9l3-6h15l3 6h10v26H4Z"/><path d="M5 22h38v12H5Z" fill="#ff8750"/><circle cx="24" cy="27" r="11" fill="white"/><circle cx="24" cy="27" r="6" fill="#242136"/><path d="M36 18h3M8 10h3"/><path d="M21 25h2" stroke="white"/></g></symbol>
+<symbol id="long" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#8bdb7f" d="M15 12 8 16l7 4-7 5 7 3-7 6 11 3 4-26Z"/><path fill="#bcf581" d="M15 40V13C15 1 32 2 32 10H42V22H27v10q0 6 13 1-6 12-25 7Z"/><path d="M23 12h1m13 3h1m-8 3h-4m-7 9h5m-5 5h5"/></g></symbol>
+<symbol id="page" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="white" d="M12 20V4h18l6 6v10"/><path fill="#ff8595" d="M4 15h40v19H4z"/><path d="M9 26h30M12 20h2M32 20h6"/><path fill="white" d="M13 26h22l3 17H10Z"/><path d="M17 32h13m-13 5h9"/></g></symbol>
+<symbol id="belly" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><rect x="4" y="31" width="40" height="10" rx="5" fill="#ffc747"/><path fill="#84db75" d="m4 26 6-4 7 4 8-4 8 4 7-4 4 5-8 6-10-4-8 5-9-4Z"/><path fill="#ff9864" d="M4 19C5 1 43 1 44 19Z"/><path d="m16 13 1-1m7 3 1-1m7-2 1 1"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#8c95fe" d="M5 39V8h14l5 5h17v26Z"/><path fill="white" d="m8 20 4-8 23 5v13H9Z"/><path fill="#a6e6ff" d="m5 40 5-20h35l-5 20Z"/><path d="M19 29q5 9 12 0m-13-4h1m12 0h1"/></g></symbol>
+<symbol id="settings" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><rect x="4" y="5" width="40" height="38" rx="8" fill="#c9acff"/><path d="M14 12v24m10-24v24m10-24v24"/><path fill="#fff" d="M10 16h8v6h-8Zm10 12h8v6h-8Zm10-9h8v6h-8Z"/></g></symbol>
+<symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.4v8.4H1zm9.6 0H19v8.4h-8.4zM1 10.6h8.4V19H1zm9.6 0H19V19h-8.4z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+</svg>
+
+<header id="top" class="wrap">
+<a class="brand" href="#top"><img src="wordmark.svg" alt="Snibble"></a>
+<nav><a href="#how">How it works</a><a href="#why">Why Snibble</a><button data-open="keys">Shortcuts</button></nav>
+<button data-open="book" class="book"><svg class="ico"><use href="#book"/></svg>Snip Stash</button>
+<button class="mobileNav" aria-label="Open navigation" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M2 7 22 6M2 13 20 12M2 19 22 18"/></svg></button>
+</header>
+<main>
+<section class="hero wrap" aria-label="Snibble for Windows">
+<div class="intro">
+<h1><span>Meet</span><img src="blue.svg" alt="Snibble"><svg class="swish" viewBox="0 0 360 35" aria-hidden="true"><path d="M6 26Q135 -4 351 14 Q205 7 91 28"/></svg></h1>
+<h2>Your screenshot sidekick<br class="wide"> for Windows</h2>
+<p>Snap a region, grab a scrolling page or turn a pile of screenshots into one tidy PDF</p>
+<div class="actions"><button data-open="desk" class="cta"><svg class="ico"><use href="#windows"/></svg>Try the tools</button><button data-open="keys" class="hint">or tap <kbd>Alt</kbd> twice</button></div>
+</div>
+<div class="stage">
+<svg class="orbit" viewBox="0 0 600 540" aria-hidden="true">
+<g transform="rotate(-22 300 290)"><ellipse cx="300" cy="290" rx="313" ry="102" stroke="#3919ea" stroke-width="3"/><ellipse cx="300" cy="290" rx="309" ry="110" stroke="#3919ea" stroke-width="1.8" stroke-dasharray="6 10"/></g>
+<g fill="#1c1831" stroke="none"><path d="M68 122v-53l55-14v52c0 18-32 22-32 5q0-13 24-13V73L76 83v36c0 20-33 23-33 7q0-13 25-13z"/><path d="M520 370q8 25 33 31-27 7-32 34-8-29-35-33 28-8 34-32"/></g>
+<path fill="#dfff52" stroke="#181524" stroke-width="3" d="M102 413l13 26 28-12-15 28 24 14-30 1-4 29-13-25-29 11 16-25-23-19 30 4z"/>
+</svg>
+<div class="dock home"></div>
+<button class="lens" data-open="snap" aria-label="Try Snip Snap"><svg class="ico"><use href="#snap"/></svg></button>
+<button class="sticker" data-open="long" aria-label="Try Scrollzilla"><svg class="ico"><use href="#long"/></svg></button>
+</div>
+</section>
+<div class="traveller"><div class="float"><button id="buddy" data-open="desk" aria-label="Open Snibble’s toolbox"><img src="snibble.webp" alt="Snibble in cobalt headphones"></button><span class="thought">Did you save that?</span></div></div>
+<section id="how" class="blue">
+<div class="tear" aria-hidden="true"></div>
+<div class="wrap">
+<div class="controls"><h2>How it works</h2><div class="dock mix"></div><button id="pause" aria-label="Pause animation"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<div class="theatre">
+<button class="word w1" data-step="0">select</button>
+<button class="word w2" data-step="1">scroll</button>
+<button class="word w3" data-step="2">stitch</button>
+<button class="word w4" data-step="3">export</button>
+<div class="demo"><button id="sample" aria-label="Try the current tool"></button></div>
+</div>
+<div class="explain"><p id="caption" aria-live="off"></p><div id="dots"></div></div>
+</div>
+</section>
+<section id="why">
+<div class="wrap">
+<div class="dock end"></div><h2>Why Snibble?</h2>
+<p class="story">You remember the page<br>You forget the <span>filename<svg viewBox="0 0 360 140" preserveAspectRatio="none"><path d="M295 11 C223 -5 7 14 7 79 C7 157 346 130 351 57 C357 -10 42 0 17 73 C-5 146 246 149 328 89"/></svg></span></p>
+<div class="calendar">
+<div><h3>Monday</h3><div class="cell"><span>07</span><button data-open="snap" aria-label="Open the weekend sample"><span class="shot weekend"></span></button><p>Saved a picnic plan</p></div></div>
+<div><h3>Tuesday</h3><div class="cell"><span>08</span><button data-open="long" aria-label="Open the coffee sample"><span class="shot coffee"></span></button><p>Saved a coffee recipe</p></div></div>
+<div><h3>Friday</h3><div class="cell"><span>11</span><button class="find" data-open="find">Find “picnic”<svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M178 15C148 -5 8 5 5 42S187 90 196 38S32 2 13 30"/></svg></button><p>Search the words in a shot</p></div></div>
+</div>
+<p class="sampleNote">Try a sample search in Snip Stash</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><img src="wordmark.svg" alt="Snibble"></a><span>Windows preview</span><button data-open="keys">Shortcuts</button><button data-open="credits">Credits</button></footer>
+<dialog aria-labelledby="title"><div id="window"><div class="titlebar"><h2 id="title"></h2><div class="aside"><img src="snibble.webp" alt=""><span></span></div><button id="close" aria-label="Close"><svg class="ico"><use href="#x"/></svg></button></div><div id="content"></div></div></dialog>
+</body></html>

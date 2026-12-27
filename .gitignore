@@ -1,0 +1,13 @@
+*.exe
+*.pdb
+*.tmp
+*.zip
+.env*
+.vs/
+.vscode/
+.vercel/
+node_modules/
+bin/
+obj/
+Thumbs.db
+.DS_Store

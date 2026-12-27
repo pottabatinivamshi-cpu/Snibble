@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="snap" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#ffcb44" d="M4 14h9l3-6h15l3 6h10v26H4Z"/><path d="M5 22h38v12H5Z" fill="#ff8750"/><circle cx="24" cy="27" r="11" fill="white"/><circle cx="24" cy="27" r="6" fill="#242136"/><path d="M36 18h3M8 10h3"/><path d="M21 25h2" stroke="white"/></g></symbol>
+<symbol id="long" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#8bdb7f" d="M15 12 8 16l7 4-7 5 7 3-7 6 11 3 4-26Z"/><path fill="#bcf581" d="M15 40V13C15 1 32 2 32 10H42V22H27v10q0 6 13 1-6 12-25 7Z"/><path d="M23 12h1m13 3h1m-8 3h-4m-7 9h5m-5 5h5"/></g></symbol>
+<symbol id="page" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="white" d="M12 20V4h18l6 6v10"/><path fill="#ff8595" d="M4 15h40v19H4z"/><path d="M9 26h30M12 20h2M32 20h6"/><path fill="white" d="M13 26h22l3 17H10Z"/><path d="M17 32h13m-13 5h9"/></g></symbol>
+<symbol id="belly" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><rect x="4" y="31" width="40" height="10" rx="5" fill="#ffc747"/><path fill="#84db75" d="m4 26 6-4 7 4 8-4 8 4 7-4 4 5-8 6-10-4-8 5-9-4Z"/><path fill="#ff9864" d="M4 19C5 1 43 1 44 19Z"/><path d="m16 13 1-1m7 3 1-1m7-2 1 1"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><path fill="#8c95fe" d="M5 39V8h14l5 5h17v26Z"/><path fill="white" d="m8 20 4-8 23 5v13H9Z"/><path fill="#a6e6ff" d="m5 40 5-20h35l-5 20Z"/><path d="M19 29q5 9 12 0m-13-4h1m12 0h1"/></g></symbol>
+<symbol id="settings" viewBox="0 0 48 48">
+<g stroke="#181524" stroke-width="2.5"><rect x="4" y="5" width="40" height="38" rx="8" fill="#c9acff"/><path d="M14 12v24m10-24v24m10-24v24"/><path fill="#fff" d="M10 16h8v6h-8Zm10 12h8v6h-8Zm10-9h8v6h-8Z"/></g></symbol>
+<symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.4v8.4H1zm9.6 0H19v8.4h-8.4zM1 10.6h8.4V19H1zm9.6 0H19V19h-8.4z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+</svg>
