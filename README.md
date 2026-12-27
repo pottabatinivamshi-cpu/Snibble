@@ -53,20 +53,9 @@ Open the live demo or launch `Preview/index.html` locally. Choose **Try the tool
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  A[Drag a rectangle] --> B[Copy visible pixels]
-  B --> C{Scroll capture?}
-  C -->|Yes| D[Compare frames and trim overlap]
-  D -->|Next wheel step| B
-  D --> E[PNG strips in Pictures / Snibble]
-  C -->|No| E
-  E --> F[Review and reorder]
-  G[Import PNG or JPEG] --> F
-  F --> H[Paginate and write PDF]
-  classDef local fill:#ded7ff,color:#171324,stroke:#6045eb
-  class E,F,H local
-```
+<p align="center">
+  <img src="docs/assets/capture-flow.png" width="640" alt="Snip Snap saves one PNG. Scrollzilla trims overlapping frames into PNG strips. Review and reorder these captures or imported PNG and JPEG files, then export a PDF.">
+</p>
 
 The [Windows source](Snibble.cs) compares sampled RGB values between frames. If overlap is uncertain, it keeps the last full frame and stops for review. Consecutive strips from one run are grouped for pagination.
 
