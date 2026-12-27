@@ -117,6 +117,17 @@ function snackBreak(){
  const jaw=$('.jaw',head)
  const cards=Array.from({length:4},()=>$('.snackCards').appendChild(document.createElement('div')))
  const shots=['weekend.webp','coffee.webp','hills.webp','weekend.webp','coffee.webp','snibble-windows.jpg']
+ const ready=new Set()
+ let loading=false
+ function loadShots(){
+  if(loading)return
+  loading=true
+  for(const src of new Set(shots)){
+   const img=new Image()
+   img.src=src
+   img.decode().then(()=>ready.add(src)).catch(()=>{})
+  }
+ }
  const clamp=x=>Math.max(0,Math.min(1,x))
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
  let raf=0,last=0,clock=.46,finish=null,visible=false
@@ -124,6 +135,7 @@ function snackBreak(){
  function draw(now){
   raf=0
   if(!visible||document.hidden||dialog.open||run.hidden){last=0;return}
+  loadShots()
   const dt=last?Math.min(60,now-last):0
   last=now
   const origin=dock.getBoundingClientRect(), end=target.getBoundingClientRect()
@@ -175,9 +187,11 @@ function snackBreak(){
     const dx=side*bounds.width*distance*(1-.75*smooth(1-remaining))
     const dy=(n%4<2?1:-1)*Math.sin(path)*h*.225-size*.13*Math.sin(path)
     const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.52)
+    const src=shots[n%shots.length]
+    if(!ready.has(src)){card.style.opacity=0;continue}
     if(card.dataset.index!==String(n)){
      card.dataset.index=n
-     card.style.backgroundImage='url('+shots[n%shots.length]+')'
+     card.style.backgroundImage='url('+src+')'
      card.style.backgroundPosition=n%6===3||n%6===4?'center bottom':'center top'
     }
     card.style.opacity=smooth(t*6)*smooth(slide*3-2)*(finish!==null&&n>finish?clamp((finish-clock)*3):1)
