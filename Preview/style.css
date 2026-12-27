@@ -417,3 +417,15 @@ body,#window{background:var(--sheet)}
  .setupCopy .actions{gap:18px}
 }
 @media(max-width:365px){header .starRepo{font-size:12px;gap:4px;padding:7px 9px}header .brand img:last-child{width:82px}.scribble{font-size:19px}}
+
+/* Windows guides */
+.guides,.guide{padding-block:clamp(36px,6vw,80px);text-align:left}
+.guides h2,.guide h2{font:400 2rem/1.15 Chunk,sans-serif;margin:0 0 10px;color:var(--ink)}
+.guide{width:min(90%,680px);margin:auto;font-size:1.15rem;line-height:1.6}
+.guide h1{display:block;margin:32px 0 16px;width:100%;max-width:none;font:400 clamp(2.55rem,6vw,4rem)/1.06 Chunk,sans-serif;color:var(--blue)}
+.guide h2{margin-top:32px}
+.guide aside{margin:32px 0;padding:20px;border-left:4px solid var(--blue);background:#ffe35c55}
+.guides a,.guide a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.guides a{display:block;width:fit-content;padding:8px 0;font-size:1.15rem}
+.guide> a:first-child{display:inline-flex;align-items:center;gap:14px}
+.guide p+p{margin-top:16px}

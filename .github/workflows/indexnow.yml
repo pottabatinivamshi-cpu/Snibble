@@ -1,0 +1,50 @@
+name: Notify IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Preview/sitemap.xml', 'Preview/*.html']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify production and submit sitemap URLs
+        working-directory: Preview
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request as http, xml.etree.ElementTree as xml
+          from pathlib import Path
+
+          host = 'snibble.vercel.app'
+          base = 'https://' + host + '/'
+          # IndexNow verifies ownership by reading this public file.
+          key, = Path('.').glob('????????????????????????????????.txt')
+          assert key.read_text().strip() == key.stem
+          urls = [e.text for e in xml.parse('sitemap.xml').iterfind('.//{*}loc')]
+          assert urls and all(u.startswith(base) for u in urls)
+          for path in [key.name, 'sitemap.xml'] + [u[len(base):] for u in urls]:
+              expected = Path(path or 'index.html').read_bytes().strip()
+              for attempt in range(24):
+                  try:
+                      with http.urlopen(base + path, timeout=8) as response:
+                          if response.read().strip() == expected:
+                              break
+                  except OSError as error:
+                      print(error)
+                  time.sleep(6)
+              else:
+                  raise RuntimeError('Production does not match ' + base + path)
+              print('Verified', base + path)
+          data = json.dumps(dict(host=host, key=key.stem, urlList=urls)).encode()
+          request = http.Request('https://api.indexnow.org/indexnow', data,
+                                 {'Content-Type': 'application/json; charset=utf-8'})
+          with http.urlopen(request, timeout=20) as result:
+              print('IndexNow status', result.status)
+              assert result.status in (200, 202)
+          PY

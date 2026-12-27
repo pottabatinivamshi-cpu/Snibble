@@ -25,6 +25,8 @@
 
 [Open the live demo](https://snibble.vercel.app/) · [Open the sample PDF](Preview/weekend.pdf)
 
+[Scrolling screenshots on Windows](https://snibble.vercel.app/scrolling-screenshot-windows.html) · [Combine screenshots into a PDF](https://snibble.vercel.app/screenshots-to-pdf.html)
+
 Open the live demo or launch `Preview/index.html` locally. Choose **Try the tools → Watch scroll to PDF**. Switch to the coffee recipe to replay with a different page. The website simulates the flow with sample documents. Only the Windows utility captures your screen.
 
 <details open>
