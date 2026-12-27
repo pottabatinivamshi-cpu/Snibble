@@ -445,7 +445,7 @@ body,#window{background:var(--sheet)}
 .snackStage:not(.full) span:last-of-type,.snackStage.full span:first-child{opacity:0;transform:translateY(14px) rotate(4deg)}
 .full .snackHint{opacity:0}
 .snackCards{position:absolute;inset:0;pointer-events:none;z-index:4}
-.snackCards div{opacity:0;position:absolute;left:50%;top:50%;width:clamp(95px,23vw,250px);aspect-ratio:1.52;background:#fff center/cover;border:4px solid white;border-radius:6px;box-shadow:0 6px 16px #291d1026,0 0 0 1px #2d211727;will-change:transform}
+.snackCards img{object-fit:cover;opacity:0;position:absolute;left:50%;top:50%;width:clamp(95px,23vw,250px);aspect-ratio:1.52;background:#fff center/cover;border:4px solid white;border-radius:6px;box-shadow:0 6px 16px #291d1026,0 0 0 1px #2d211727;will-change:transform}
 #guideBuddy.flying .character{transform:none}
 #guideBuddy.chewing .mouth,#guideBuddy.chewing .happy{opacity:0}
 #guideBuddy.satisfied .happy{opacity:1;transform:scale(1.2)}

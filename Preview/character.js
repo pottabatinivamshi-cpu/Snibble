@@ -115,18 +115,17 @@ function snackBreak(){
   <ellipse cx="530" cy="940" rx="128" ry="103" stroke="#100807" stroke-width="12"/>
  </g>`)
  const jaw=$('.jaw',head)
- const cards=Array.from({length:4},()=>$('.snackCards').appendChild(document.createElement('div')))
  const shots=['weekend.webp','coffee.webp','hills.webp','weekend.webp','coffee.webp','snibble-windows.jpg']
- const ready=new Set()
- let loading=false
+ const cards=[]
  function loadShots(){
-  if(loading)return
-  loading=true
-  for(const src of new Set(shots)){
+  if(cards.length)return
+  shots.forEach((src,i)=>{
    const img=new Image()
+   img.alt=''
+   img.style.objectPosition=i===3||i===4?'center bottom':'center top'
    img.src=src
-   img.decode().then(()=>ready.add(src)).catch(()=>{})
-  }
+   cards.push($('.snackCards').appendChild(img))
+  })
  }
  const clamp=x=>Math.max(0,Math.min(1,x))
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
@@ -179,21 +178,15 @@ function snackBreak(){
    const angle=lean*Math.PI/180
    const mouthX=x-reach+size*(-.077*Math.cos(angle)-.25*Math.sin(angle))
    const mouthY=startY+y+dip-end.top-end.height/2+size*(.25*Math.cos(angle)-.077*Math.sin(angle))
-   for(let i=0;i<4;i++){
-    const n=Math.floor(clock)+i+1, card=cards[n%4]
+   for(let i=0;i<cards.length;i++){
+    const n=Math.floor(clock)+i+1, card=cards[n%cards.length]
+    if(i>=4||!card.naturalWidth){card.style.opacity=0;continue}
     const remaining=n-clock, t=1-remaining/4, side=n%2?-1:1
     const path=t*Math.PI
     const distance=(1-t)*.55+.22*Math.sin(path)
     const dx=side*bounds.width*distance*(1-.75*smooth(1-remaining))
     const dy=(n%4<2?1:-1)*Math.sin(path)*h*.225-size*.13*Math.sin(path)
     const zoom=(.38+.68*Math.sin(path))*smooth(remaining/.52)
-    const src=shots[n%shots.length]
-    if(!ready.has(src)){card.style.opacity=0;continue}
-    if(card.dataset.index!==String(n)){
-     card.dataset.index=n
-     card.style.backgroundImage='url('+src+')'
-     card.style.backgroundPosition=n%6===3||n%6===4?'center bottom':'center top'
-    }
     card.style.opacity=smooth(t*6)*smooth(slide*3-2)*(finish!==null&&n>finish?clamp((finish-clock)*3):1)
     card.style.transform=`translate(-50%,-50%) translate3d(${mouthX+dx}px,${mouthY+dy}px,0) perspective(650px) rotateY(${side*(68-106*t)}deg) rotateZ(${side*(13-32*t)}deg) scale(${zoom})`
    }
