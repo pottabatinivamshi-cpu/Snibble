@@ -18,9 +18,13 @@
 
 ## Quick start
 
+**1.6.3 beta** · [GitHub installer mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup-1.6.3.exe) · [Packaging notes](installer/preview/README.md)
+
+
 1. Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) for Windows 10 or 11 with .NET Framework 4.8. This beta is unsigned. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
-2. Run the installer. Choose a desktop shortcut and optionally start Snibble in the tray at sign-in.
-3. Put a page behind Snibble, open **Scrollzilla** and press **Enter** to accept the highlighted page. You can also drag a custom area. Hold **Esc** to stop.
+2. Choose the installation folder and screenshot folder. The desktop shortcut is optional.
+3. Open **Scrollzilla** to capture from the top, or select an area manually. Press **Esc** to stop.
+4. For multiple pages, enable **Include linked pages** and use **Find links**. Search by title or URL and choose up to five additional pages on the same site. This uses a separate Edge WebView2 session.
 4. Review the stack, remove any repeated section and click **Save PDF**.
 
 ## Walkthrough
@@ -61,7 +65,7 @@ Open the live demo or launch `Preview/index.html` locally. Choose **Try the tool
   <img src="docs/assets/capture-flow.png" width="640" alt="Snip Snap saves one PNG. Scrollzilla trims overlapping frames into PNG strips. Review and reorder these captures or imported PNG and JPEG files, then export a PDF.">
 </p>
 
-The [Windows source](Snibble.cs) compares sampled RGB values between frames. The matcher uses changed pixels to ignore fixed headers. It retries uncertain overlaps, retains unmatched frames for review and reduces the wheel step. The default limit is 200 frames. Consecutive strips from one run are grouped for pagination.
+The [earlier Windows source](Snibble.cs) compares sampled RGB values between frames. The matcher uses changed pixels to ignore fixed headers. It retries uncertain overlaps, retains unmatched frames for review and reduces the wheel step. The default limit is 200 frames. Consecutive strips from one run are grouped for pagination.
 
 ## Tech stack
 
@@ -74,6 +78,6 @@ The [Windows source](Snibble.cs) compares sampled RGB values between frames. The
 
 ## Beta notes
 
-The desktop app uses a static mascot. The animated mascot, double-Alt shortcut and sample text search belong to the website. PDFs are image-based. Fixed headers, animations and repeated patterns can cause gaps or duplicates. The [Windows build](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/windows.yml) checks installation, tray initialization, PDF export and removal. The regression test checks a long Chrome page with a sticky header and animated widget, including the final footer and total image height.
+Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.6.3 installer uses a compiled 1.6.2 base. The root source and Windows CI build the earlier version. See [packaging notes](installer/preview/README.md).
 
 [Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)
