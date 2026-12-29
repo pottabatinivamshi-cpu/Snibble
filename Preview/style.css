@@ -461,10 +461,12 @@ body,#window{background:var(--sheet)}
 #guideBuddy .jaw{transform-origin:530px 940px}
 @media(max-height:460px){.snackNote{font-size:17px}.snackHint{font-size:14px;bottom:3%}}
 
-/* The EXE is the secondary beta channel while Store certification is pending. */
-.actions .try{background:#ffe35c;color:#29261f;border:2px solid #29261f;box-shadow:0 3px #29261f}
-.actions .try:hover{background:#ffec92}
-.actions .download{background:#f7f2ea;box-shadow:none;font-size:1rem}
-.actions .download:hover{background:white}
+/* Microsoft Store is the primary installation channel. */
+.actions .storeDownload{background:#ffe35c;color:#29261f;border:2px solid #29261f;box-shadow:0 3px #29261f;white-space:normal;text-align:center;max-width:100%}
+.actions .storeDownload:hover{background:#ffec92}
+.actions .storeDownload:active{transform:translateY(2px);box-shadow:0 1px #29261f}
+.actions .storeDownload .ico{flex-shrink:0}
+.actions .try{background:#f7f2ea;color:#29261f;border:2px solid #29261f;box-shadow:none;font-size:1rem}
+.actions .try:hover{background:white}
 .setupCopy .storeStatus{font:400 1rem Hand,sans-serif;color:var(--blue)}
 footer a[href="privacy.html"]{text-decoration:underline;text-underline-offset:4px}

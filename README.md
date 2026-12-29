@@ -3,7 +3,8 @@
 ![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
-  <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://apps.microsoft.com/detail/9P1SFC8RKB2K"><img alt="Get Snibble from Microsoft Store" src="https://img.shields.io/badge/Get-Microsoft%20Store-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Beta-Windows%20EXE-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <br>
@@ -14,18 +15,19 @@
 
 **Capture a scrolling page, review the strips and save a PDF on Windows.** Snibble works with visible pixels, so you can use it across apps without installing a browser extension or downloading an AI model.
 
-**Microsoft Store** · In preparation. The [MSIX preview](store/README.md) is for packaging review. The unsigned EXE remains available for beta testing. [Privacy policy](https://snibble.vercel.app/privacy.html)
+**Now on the Microsoft Store!** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The standalone unsigned EXE remains an optional beta for custom installation folders. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
 ## Quick start
 
-**1.6.3 beta** · [GitHub installer mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup-1.6.3.exe) · [Packaging notes](installer/preview/README.md)
+**Recommended: Microsoft Store** · Windows 10 or 11 · Free
 
-
-1. Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) for Windows 10 or 11 with .NET Framework 4.8. This beta is unsigned. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
-2. Choose the installation folder and screenshot folder. The desktop shortcut is optional.
+1. Open the [Microsoft Store listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on your PC and install Snibble.
+2. Launch Snibble from Start.
 3. Open **Scrollzilla** to capture from the top, or select an area manually. Press **Esc** to stop.
 4. For multiple pages, enable **Include linked pages** and use **Find links**. Search by title or URL and choose up to five additional pages on the same site. This uses a separate Edge WebView2 session.
-4. Review the stack, remove any repeated section and click **Save PDF**.
+5. Review the stack, remove any repeated section and click **Save PDF**.
+
+**Alternative:** [Download the unsigned EXE beta (1.6.3)](https://snibble.vercel.app/Snibble-Setup-1.6.3.exe) if you need the standalone installer and custom folders. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256) · [GitHub mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup-1.6.3.exe) · [Packaging notes](installer/preview/README.md)
 
 ## Walkthrough
 

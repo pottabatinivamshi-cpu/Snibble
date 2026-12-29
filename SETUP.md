@@ -2,7 +2,15 @@
 
 [Back to Snibble](README.md)
 
-## Install
+## Install from Microsoft Store (recommended)
+
+1. Open the [Snibble listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on a Windows 10 or 11 PC.
+2. Choose **Get** or **Install** in Microsoft Store.
+3. Launch Snibble from Start. Microsoft Store manages package installation and updates. Exit any running EXE beta first to avoid single-instance conflicts.
+
+To uninstall, use Windows Settings → Apps → Installed apps → Snibble.
+
+## Optional standalone EXE beta
 
 Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe). The installer targets Windows 10 and 11 with .NET Framework 4.8. The beta has no code-signing certificate. Check the [SHA-256 file](https://snibble.vercel.app/Snibble-Setup.exe.sha256) against the installer before running it.
 

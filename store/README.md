@@ -2,6 +2,8 @@
 
 [Windows build](https://github.com/pottabatinivamshi-cpu/Snibble/actions/workflows/store.yml) · [Listing and reviewer notes](Listing.md) · [Privacy](https://snibble.vercel.app/privacy.html)
 
+**Public release:** [Snibble on Microsoft Store](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The Store listing is live as of December 29, 2026. The preview and submission instructions below are for developers preparing future builds, not end-user installation.
+
 The x64 MSIX contains the WinForms app, icons and third-party notice. It does not launch the EXE installer, create desktop shortcuts or register startup tasks. The EXE is a separate beta distribution.
 
 ## Preview
