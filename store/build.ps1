@@ -2,11 +2,17 @@
 param(
  [string]$IdentityName, [string]$Publisher, [string]$PublisherDisplayName,
  [string]$DisplayName='Snibble',
- [ValidatePattern('^[1-9]\d*\.\d+\.\d+\.0$')][string]$Version='1.2.0.0',
+ [ValidatePattern('^[1-9]\d*\.\d+\.\d+\.0$')][string]$Version='1.10.1.0',
  [switch]$Test, [switch]$Screenshots
 )
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
+if (!$IdentityName -and !$Publisher -and !$PublisherDisplayName) {
+ $IdentityName='VamshiPottabatini.Snibble'
+ $Publisher='CN=746A3EED-05FE-44D2-82AE-6EFC6B61BC51'
+ $PublisherDisplayName='Vamshi Pottabatini'
+}
+if ($Version -ne '1.10.1.0') { throw 'Version must match the pinned portable payload.' }
 $fields=@(@($IdentityName,$Publisher,$PublisherDisplayName) | Where-Object { $_.Trim() })
 $release=$fields.Count -eq 3
 if ($fields.Count -and !$release) { throw 'Provide all three Partner Center fields together.' }
@@ -18,10 +24,12 @@ $stage=(New-Item -Type Directory "$work\stage" -Force).FullName
 $kit=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\bin'
 $packer=(Get-ChildItem "$kit\10.*\x64\makeappx.exe" | Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1).FullName
 if (!$packer) { throw 'Install the Windows 10 or 11 SDK with MakeAppx.' }
-$compiler="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /optimize+ /platform:x64 /target:winexe /win32icon:assets\Snibble.ico "/out:$stage\Snibble.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs
-if ($LASTEXITCODE){throw 'Build failed'}
-Copy-Item assets $stage -Recurse
+$archive='Preview/Snibble-1.10.1-Portable.zip'
+if ((Get-FileHash $archive).Hash -ne 'a7eb4f2334ee5e3a187ae87ab6f828774cd9458b12c79ff64923e57ae86a47b5') {throw 'Unexpected 1.10.1 package hash'}
+Expand-Archive -LiteralPath $archive -DestinationPath "$work\portable"
+Copy-Item "$work\portable\Snibble-Preview-1.10.1.exe" "$stage\Snibble.exe"
+Copy-Item "$work\portable\SnibbleSupport.dll" $stage
+if ([Reflection.AssemblyName]::GetAssemblyName("$stage\Snibble.exe").Version.ToString() -ne $Version) { throw 'Incorrect app version' }
 New-Item -Type Directory "$stage\Brand","$stage\Notices" | Out-Null
 Copy-Item Preview\Gobble-LICENSE.txt "$stage\Notices"
 [xml]$manifest=Get-Content -Raw store\AppxManifest.xml
@@ -68,11 +76,5 @@ if ($Test) {
  if (!$proc.WaitForExit(45000) -or $proc.ExitCode -ne 0) {throw 'Unpacked application smoke test failed'}
  Write-Output 'Unpacked app tray and PDF test passed'
 }
-if ($Screenshots) {
- $images=(New-Item -Type Directory "$root\Screenshots" -Force).FullName
- & $compiler /nologo /target:exe /platform:x64 "/out:$work\unpacked\Listing.exe" /main:Listing /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/lib:$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\WPF" /reference:UIAutomationClient.dll /reference:UIAutomationTypes.dll /reference:WindowsBase.dll /reference:System.Core.dll Snibble.cs store\Listing.cs
- if($LASTEXITCODE){throw 'Listing capture compilation failed'}
- & "$work\unpacked\Listing.exe" $images
- if($LASTEXITCODE){throw 'Listing capture failed'}
-}
+if ($Screenshots) { Write-Output 'Use real capture screenshots for the 1.10.1 listing.' }
 Remove-Item -LiteralPath $work -Recurse -Force

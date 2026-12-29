@@ -2,6 +2,18 @@
 
 [Back to Snibble](README.md)
 
+## Portable 1.10.1 preview
+
+[Download the unsigned Windows x64 ZIP](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip) · [SHA-256](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip.sha256)
+
+1. Exit running copies using the tray menu. Back up %LOCALAPPDATA%\SnibblePreview if you have an existing preview history.
+2. Extract the ZIP to a writable folder. Run Snibble-Preview-1.10.1.exe with SnibbleSupport.dll beside it.
+3. For desktop apps, leave linked capture off. Press F8 to pause and resume, or Esc to stop. If scrolling stalls, inspect the last strip and try a manual selection.
+4. Use Stacks / PNG to check pages, merge stacks and export. Choose your export root once. The yellow folder button opens saved exports.
+5. Split exports larger than 64 megapixels or 65,500 pixels tall. Avoid protected surfaces. Review filenames and captures for sensitive details before sharing.
+
+The installer instructions below apply to the older standalone build.
+
 ## Install from Microsoft Store (recommended)
 
 1. Open the [Snibble listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on a Windows 10 or 11 PC.

@@ -17,12 +17,25 @@
 
 **Now on the Microsoft Store!** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The standalone unsigned EXE remains an optional beta for custom installation folders. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
+## Portable preview 1.10.1 · Windows x64
+
+[![Download portable preview](https://img.shields.io/badge/Download-1.10.1%20ZIP-FFE35C.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip) [![Verify checksum](https://img.shields.io/badge/Verify-SHA--256-F7F2EA.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip.sha256)
+
+Exit Snibble from the tray, extract the unsigned ZIP and keep the EXE and DLL together. The Microsoft Store has a separate release schedule.
+
+- Scrollzilla looks for the top once, then captures downward. It detects repeated views and stalls in desktop apps. Check the last strip on virtualized lists and infinite views.
+- Press **F8** to pause or resume and **Esc** to stop. Filter and select up to 25 additional same-site pages.
+- Keep scans in separate stacks, merge them, edit copies in Snip Studio and export selected pages as a continuous PNG or an A4, Letter or continuous PDF.
+- Source-based filenames and separate PDF and PNG folders keep exports organized.
+
+[Build kit](releases/1.10.1/Snibble-1.10.1-Build-Kit.zip) · [Setup and limitations](SETUP.md)
+
 ## Features
 
 | Feature | What it does |
 | --- | --- |
 | Scrolling screenshot | Capture a long webpage or a scrollable area automatically. |
-| **Linked webpage capture** | Capture multiple connected pages automatically. Enable the optional mode, search by URL or title and choose up to five additional pages from the same site. |
+| **Linked webpage capture** | Capture multiple connected pages automatically. Enable the optional mode, search by URL or title and choose additional pages from the same site. |
 | Screenshot to PDF | Review, reorder and export captures into one tidy PDF. |
 
 Linked webpage capture is **off by default** and uses a separate Edge WebView2 session. Follow the [linked webpage capture guide](https://snibble.vercel.app/scrolling-screenshot-windows.html#linked-pages).
@@ -34,7 +47,7 @@ Linked webpage capture is **off by default** and uses a separate Edge WebView2 s
 1. Open the [Microsoft Store listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on your PC and install Snibble.
 2. Launch Snibble from Start.
 3. Open **Scrollzilla** to capture from the top, or select an area manually. Press **Esc** to stop.
-4. For multiple pages, enable **Include linked pages** and use **Find links**. Search by title or URL and choose up to five additional pages on the same site. This uses a separate Edge WebView2 session.
+4. For multiple pages, enable **Include linked pages** and use **Find links**. Search by title or URL and choose additional pages on the same site. This uses a separate Edge WebView2 session.
 5. Review the stack, remove any repeated section and click **Save PDF**.
 
 **Alternative:** [Download the unsigned EXE beta (1.6.3)](https://snibble.vercel.app/Snibble-Setup-1.6.3.exe) if you need the standalone installer and custom folders. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256) · [GitHub mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup-1.6.3.exe) · [Packaging notes](installer/preview/README.md)
@@ -90,6 +103,6 @@ The [earlier Windows source](Snibble.cs) compares sampled RGB values between fra
 
 ## Beta notes
 
-Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.6.3 installer uses a compiled 1.6.2 base. The root source and Windows CI build the earlier version. See [packaging notes](installer/preview/README.md).
+Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.6.3 installer uses a compiled 1.6.2 base. The root source builds an earlier version. Store CI packages the versioned portable payload. See [packaging notes](installer/preview/README.md).
 
 [Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)
