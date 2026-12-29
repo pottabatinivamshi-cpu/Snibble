@@ -2,7 +2,15 @@
 
 [Back to Snibble](README.md)
 
-## Windows installer 1.10.1 (x64)
+## Install Snibble 1.10.1 from Microsoft Store (recommended)
+
+1. Open the [Snibble listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on a Windows 10 or 11 PC.
+2. Choose **Get** or **Install** in Microsoft Store.
+3. Launch Snibble from Start. Microsoft Store manages package installation and updates. Exit any running standalone copy first to avoid single-instance conflicts.
+
+To uninstall, use Windows Settings → Apps → Installed apps → Snibble.
+
+## Optional Windows installer 1.10.1 (x64)
 
 [Download Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) · [SHA-256](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
 
@@ -17,14 +25,6 @@ To check the downloaded file against the linked checksum, run this in PowerShell
 ```powershell
 Get-FileHash "$HOME/Downloads/Snibble-Setup.exe" -Algorithm SHA256
 ```
-
-## Install from Microsoft Store (recommended)
-
-1. Open the [Snibble listing](https://apps.microsoft.com/detail/9P1SFC8RKB2K) on a Windows 10 or 11 PC.
-2. Choose **Get** or **Install** in Microsoft Store.
-3. Launch Snibble from Start. Microsoft Store manages package installation and updates. Exit any running EXE beta first to avoid single-instance conflicts.
-
-To uninstall, use Windows Settings → Apps → Installed apps → Snibble.
 
 ## Optional linked pages
 

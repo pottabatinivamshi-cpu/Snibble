@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9P1SFC8RKB2K"><img alt="Get Snibble from Microsoft Store" src="https://img.shields.io/badge/Get-Microsoft%20Store-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2YyNTAyMiIgZD0iTTAgMGgxMXYxMUgweiIvPjxwYXRoIGZpbGw9IiM3ZmJhMDAiIGQ9Ik0xMyAwaDExdjExSDEzeiIvPjxwYXRoIGZpbGw9IiMwMGE0ZWYiIGQ9Ik0wIDEzaDExdjExSDB6Ii8%2BPHBhdGggZmlsbD0iI2ZmYjkwMCIgZD0iTTEzIDEzaDExdjExSDEzeiIvPjwvc3ZnPg%3D%3D"></a>
   <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
-  <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Beta-Windows%20EXE-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Unsigned-Windows%20EXE-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <br>
   <a href="#walkthrough"><img alt="See Walkthrough" src="https://img.shields.io/badge/See-Walkthrough-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
@@ -13,20 +13,22 @@
   <a href="SETUP.md#troubleshooting"><img alt="Help Troubleshooting" src="https://img.shields.io/badge/Help-Troubleshooting-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
 </p>
 
-**Capture a scrolling page, review the strips and save a PDF on Windows.** Snibble works with visible pixels, so you can use it across apps without installing a browser extension or downloading an AI model.
+**Capture a scrolling page, edit the screenshots and save a PDF or one continuous PNG on Windows.** Snibble works with visible pixels, so you can use it across apps without installing a browser extension or downloading an AI model.
 
-**Now on the Microsoft Store!** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The standalone unsigned EXE remains an optional beta for custom installation folders. [Privacy policy](https://snibble.vercel.app/privacy.html)
+**Snibble 1.10.1 is available on the Microsoft Store.** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). Use the unsigned EXE if you need a custom installation folder. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
-## Windows installer 1.10.1 · Windows x64
-
-[![Download Windows installer](https://img.shields.io/badge/Download-1.10.1%20EXE-FFE35C.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe) [![Verify checksum](https://img.shields.io/badge/Verify-SHA--256-F7F2EA.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
-
-Exit Snibble from the tray, run the unsigned **Snibble-Setup.exe** and choose a new installation folder. The Microsoft Store has a separate release schedule.
+## What’s new in 1.10.1
 
 - Scrollzilla looks for the top once, then captures downward. It detects repeated views and stalls in desktop apps. Check the last strip on virtualized lists and infinite views.
 - Press **F8** to pause or resume and **Esc** to stop. Filter and select up to 25 additional same-site pages.
 - Keep scans in separate stacks, merge them, edit copies in Snip Studio and export selected pages as a continuous PNG or an A4, Letter or continuous PDF.
 - Source-based filenames and separate PDF and PNG folders keep exports organized.
+
+### Optional standalone installer · Windows x64
+
+[![Download Windows installer](https://img.shields.io/badge/Download-1.10.1%20EXE-FFE35C.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe) [![Verify checksum](https://img.shields.io/badge/Verify-SHA--256-F7F2EA.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
+
+Exit Snibble from the tray, run the unsigned **Snibble-Setup.exe** and choose a new installation folder.
 
 [Build kit](releases/1.10.1/Snibble-1.10.1-Build-Kit.zip) · [Setup and limitations](SETUP.md)
 
@@ -101,7 +103,7 @@ The [earlier Windows source](Snibble.cs) compares sampled RGB values between fra
 | PDF | Local JPEG encoding and PDF writer |
 | Interactive preview | HTML · CSS · JavaScript · Motion |
 
-## Beta notes
+## Limitations and build notes
 
 Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.10.1 installer bundles the app and its support DLL. The root source builds an earlier version. Store CI packages the versioned portable payload. See [packaging notes](installer/preview/README.md).
 
