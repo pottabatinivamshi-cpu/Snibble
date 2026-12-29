@@ -17,11 +17,11 @@
 
 **Now on the Microsoft Store!** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The standalone unsigned EXE remains an optional beta for custom installation folders. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
-## Portable preview 1.10.1 · Windows x64
+## Windows installer 1.10.1 · Windows x64
 
-[![Download portable preview](https://img.shields.io/badge/Download-1.10.1%20ZIP-FFE35C.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip) [![Verify checksum](https://img.shields.io/badge/Verify-SHA--256-F7F2EA.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip.sha256)
+[![Download Windows installer](https://img.shields.io/badge/Download-1.10.1%20EXE-FFE35C.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe) [![Verify checksum](https://img.shields.io/badge/Verify-SHA--256-F7F2EA.svg?style=for-the-badge&labelColor=29261F)](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
 
-Exit Snibble from the tray, extract the unsigned ZIP and keep the EXE and DLL together. The Microsoft Store has a separate release schedule.
+Exit Snibble from the tray, run the unsigned **Snibble-Setup.exe** and choose a new installation folder. The Microsoft Store has a separate release schedule.
 
 - Scrollzilla looks for the top once, then captures downward. It detects repeated views and stalls in desktop apps. Check the last strip on virtualized lists and infinite views.
 - Press **F8** to pause or resume and **Esc** to stop. Filter and select up to 25 additional same-site pages.
@@ -50,7 +50,7 @@ Linked webpage capture is **off by default** and uses a separate Edge WebView2 s
 4. For multiple pages, enable **Include linked pages** and use **Find links**. Search by title or URL and choose additional pages on the same site. This uses a separate Edge WebView2 session.
 5. Review the stack, remove any repeated section and click **Save PDF**.
 
-**Alternative:** [Download the unsigned EXE beta (1.6.3)](https://snibble.vercel.app/Snibble-Setup-1.6.3.exe) if you need the standalone installer and custom folders. [SHA-256 checksum](https://snibble.vercel.app/Snibble-Setup.exe.sha256) · [GitHub mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup-1.6.3.exe) · [Packaging notes](installer/preview/README.md)
+**Standalone installer:** [Snibble-Setup.exe (1.10.1, unsigned)](https://snibble.vercel.app/Snibble-Setup.exe) · [SHA-256](https://snibble.vercel.app/Snibble-Setup.exe.sha256) · [GitHub mirror](https://github.com/pottabatinivamshi-cpu/Snibble/raw/main/Preview/Snibble-Setup.exe)
 
 ## Walkthrough
 
@@ -103,6 +103,6 @@ The [earlier Windows source](Snibble.cs) compares sampled RGB values between fra
 
 ## Beta notes
 
-Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.6.3 installer uses a compiled 1.6.2 base. The root source builds an earlier version. Store CI packages the versioned portable payload. See [packaging notes](installer/preview/README.md).
+Close the window to keep Snibble in the tray. Double-tap Alt to reopen it. Use **Exit Snibble** to quit. PDFs are image-based. Animations and delayed images may cause gaps. The 1.10.1 installer bundles the app and its support DLL. The root source builds an earlier version. Store CI packages the versioned portable payload. See [packaging notes](installer/preview/README.md).
 
 [Setup and first-run checks](SETUP.md) · [Original user guide](README.txt)

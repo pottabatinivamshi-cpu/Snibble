@@ -2,17 +2,21 @@
 
 [Back to Snibble](README.md)
 
-## Portable 1.10.1 preview
+## Windows installer 1.10.1 (x64)
 
-[Download the unsigned Windows x64 ZIP](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip) · [SHA-256](https://snibble.vercel.app/Snibble-1.10.1-Portable.zip.sha256)
+[Download Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe) · [SHA-256](https://snibble.vercel.app/Snibble-Setup.exe.sha256)
 
-1. Exit running copies using the tray menu. Back up %LOCALAPPDATA%\SnibblePreview if you have an existing preview history.
-2. Extract the ZIP to a writable folder. Run Snibble-Preview-1.10.1.exe with SnibbleSupport.dll beside it.
-3. For desktop apps, leave linked capture off. Press F8 to pause and resume, or Esc to stop. If scrolling stalls, inspect the last strip and try a manual selection.
-4. Use Stacks / PNG to check pages, merge stacks and export. Choose your export root once. The yellow folder button opens saved exports.
-5. Split exports larger than 64 megapixels or 65,500 pixels tall. Avoid protected surfaces. Review filenames and captures for sensitive details before sharing.
+1. Exit any running Snibble copy from its system tray menu. Back up %LOCALAPPDATA%\SnibblePreview if you have existing preview history.
+2. Run the unsigned installer on 64-bit Windows 10 or 11 with .NET Framework 4.8. Choose **Browse** to select a folder, including one on D:. Use a fresh folder if the old copy is still installed.
+3. Select **Install**, then launch Snibble. The installer includes its support DLL.
+4. During scrolling, press **F8** to pause or resume and **Esc** to stop. Review saved strips if scrolling stalls.
+5. Use **Stacks / PNG** to select pages, merge stacks and export. Pick a parent folder on first export. The yellow folder button opens saved PDFs and full-page PNGs. Split exports larger than 64 megapixels or 65,500 pixels tall.
 
-The installer instructions below apply to the older standalone build.
+To check the downloaded file against the linked checksum, run this in PowerShell.
+
+```powershell
+Get-FileHash "$HOME/Downloads/Snibble-Setup.exe" -Algorithm SHA256
+```
 
 ## Install from Microsoft Store (recommended)
 
@@ -22,22 +26,9 @@ The installer instructions below apply to the older standalone build.
 
 To uninstall, use Windows Settings → Apps → Installed apps → Snibble.
 
-## Optional standalone EXE beta
-
-Download [Snibble-Setup.exe](https://snibble.vercel.app/Snibble-Setup.exe). The installer targets Windows 10 and 11 with .NET Framework 4.8. The beta has no code-signing certificate. Check the [SHA-256 file](https://snibble.vercel.app/Snibble-Setup.exe.sha256) against the installer before running it.
-
-```powershell
-Get-FileHash "$HOME/Downloads/Snibble-Setup.exe" -Algorithm SHA256
-```
-
-- Exit any running copy from the tray. Choose the app folder and a separate screenshot folder, then select the optional desktop shortcut. Existing captures stay in their original location.
-- Open Snibble Preview from Start. Closing the window hides it in the tray. Double-tap Alt to reopen. Right-click the tray icon for **Stop capture** or **Exit Snibble**.
-- The app uses a global keyboard listener for shortcuts while running. Any physical key during auto-scrolling can stop the capture.
-- Remove Snibble through Windows Settings → Apps. Screenshots and exported PDFs remain in your folders.
-
 ## Optional linked pages
 
-Check **Include linked pages** before opening Scrollzilla. Confirm a public HTTPS address and choose **Find links**. Use the search box or check up to five same-site links. Click **Capture selected** and then **Save PDF**. This mode requires Edge WebView2, loads pages online in a separate session and resets after each run.
+Check **Include linked pages** before opening Scrollzilla. Confirm a public HTTPS address and choose **Find links**. Use the search box or check up to 25 additional same-site links in 1.10.1. Click **Capture selected** and then **Save PDF**. This mode requires Edge WebView2, loads pages online in a separate session and resets after each run.
 
 ## Build the earlier version from source
 
@@ -61,13 +52,13 @@ The launcher builds Snibble.exe on first use. Later launches reuse that file. Af
 4. Leave the mouse inside the box. To stop early, press **Esc** or move outside the box. Snibble leaves the page at its new scroll position.
 5. Inspect the strips. Use **Up**, **Down** and **Remove** before choosing **Save PDF**. Open the exported file and check the first and last lines.
 
-The default run allows 200 frames with an 850 ms delay. Snip Stash opens the folder chosen during setup. Clearing the stack does not delete PNGs. Settings and stack order reset on exit.
+The default run allows 200 frames with an 850 ms delay. Snip Stash opens your screenshot folder. Clearing the stack does not delete PNGs.
 
 ## Troubleshooting
 
 <details><summary>Nothing launches</summary>
 
-Run the launcher from a command prompt in the extracted folder. Check for a missing .NET Framework compiler, a read-only folder or an application restriction. Keep the original error message for diagnosis.
+Exit any running copy from the tray. Check that you chose a writable installation folder and that SnibbleSupport.dll is next to Snibble.exe. Keep the original error message for diagnosis.
 </details>
 
 <details><summary>The page repeats or stops early</summary>
@@ -77,7 +68,7 @@ Keep the intended window in front. Select only the moving area. Increase the del
 
 <details><summary>I only see the sample weekend guide</summary>
 
-The Preview folder contains a browser demonstration. Return to the repository root and run Start-Snibble.cmd for desktop capture.
+The Preview folder contains a browser demonstration. Use the Windows installer above for desktop capture.
 </details>
 
 ## Website
