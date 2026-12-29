@@ -3,7 +3,7 @@
 ![Snibble for Windows — One long scroll, one tidy PDF](docs/assets/hero.png)
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9P1SFC8RKB2K"><img alt="Get Snibble from Microsoft Store" src="https://img.shields.io/badge/Get-Microsoft%20Store-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F"></a>
+  <a href="https://apps.microsoft.com/detail/9P1SFC8RKB2K"><img alt="Get Snibble from Microsoft Store" src="https://img.shields.io/badge/Get-Microsoft%20Store-FFE35C.svg?style=for-the-badge&amp;labelColor=29261F&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2YyNTAyMiIgZD0iTTAgMGgxMXYxMUgweiIvPjxwYXRoIGZpbGw9IiM3ZmJhMDAiIGQ9Ik0xMyAwaDExdjExSDEzeiIvPjxwYXRoIGZpbGw9IiMwMGE0ZWYiIGQ9Ik0wIDEzaDExdjExSDB6Ii8%2BPHBhdGggZmlsbD0iI2ZmYjkwMCIgZD0iTTEzIDEzaDExdjExSDEzeiIvPjwvc3ZnPg%3D%3D"></a>
   <a href="https://snibble.vercel.app/"><img alt="Try Live demo" src="https://img.shields.io/badge/Try-Live%20demo-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="https://snibble.vercel.app/Snibble-Setup.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Beta-Windows%20EXE-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
   <a href="SETUP.md"><img alt="Read Setup guide" src="https://img.shields.io/badge/Read-Setup%20guide-F7F2EA.svg?style=for-the-badge&amp;labelColor=29261F"></a>
