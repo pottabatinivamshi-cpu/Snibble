@@ -17,6 +17,16 @@
 
 **Now on the Microsoft Store!** [Install Snibble for free](https://apps.microsoft.com/detail/9P1SFC8RKB2K). The standalone unsigned EXE remains an optional beta for custom installation folders. [Privacy policy](https://snibble.vercel.app/privacy.html)
 
+## Features
+
+| Feature | What it does |
+| --- | --- |
+| Scrolling screenshot | Capture a long webpage or a scrollable area automatically. |
+| **Linked webpage capture** | Capture multiple connected pages automatically. Enable the optional mode, search by URL or title and choose up to five additional pages from the same site. |
+| Screenshot to PDF | Review, reorder and export captures into one tidy PDF. |
+
+Linked webpage capture is **off by default** and uses a separate Edge WebView2 session. Follow the [linked webpage capture guide](https://snibble.vercel.app/scrolling-screenshot-windows.html#linked-pages).
+
 ## Quick start
 
 **Recommended: Microsoft Store** · Windows 10 or 11 · Free
